@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#ffffff">
 <title>Slice &amp; Dice</title>
-<meta name="description" content="Roll a die, then swipe to cut an object into equal pieces. Five rounds. Fifteen seconds each.">
+<meta name="description" content="Roll a die, then swipe to cut an object into equal pieces. Five rounds. Twenty seconds each.">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgMjMyIj4KPGRlZnM+CiA8Y2xpcFBhdGggaWQ9ImEiPjxwYXRoIGQ9Ik0wIDBIMjgwVjUxLjZMMCAxODAuNFoiLz48L2NsaXBQYXRoPgogPGNsaXBQYXRoIGlkPSJiIj48cGF0aCBkPSJNMCAxODAuNEwyODAgNTEuNlYyMzJIMFoiLz48L2NsaXBQYXRoPgogPGcgaWQ9ImZhY2UiPgogICA8cmVjdCB4PSI1NCIgeT0iMzAiIHdpZHRoPSIxNzIiIGhlaWdodD0iMTcyIiByeD0iMjQiIGZpbGw9IiMxNDE0MTQiLz4KICAgPGcgZmlsbD0iI2ZmZiI+CiAgICA8Y2lyY2xlIGN4PSI5NCIgY3k9IjcwIiByPSIxMiIvPjxjaXJjbGUgY3g9IjE4NiIgY3k9IjcwIiByPSIxMiIvPgogICAgPGNpcmNsZSBjeD0iMTQwIiBjeT0iMTE2IiByPSIxMiIvPgogICAgPGNpcmNsZSBjeD0iOTQiIGN5PSIxNjIiIHI9IjEyIi8+PGNpcmNsZSBjeD0iMTg2IiBjeT0iMTYyIiByPSIxMiIvPgogICA8L2c+CiA8L2c+CjwvZGVmcz4KPGcgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPgogPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTUgLTExKSIgY2xpcC1wYXRoPSJ1cmwoI2EpIj48dXNlIHhsaW5rOmhyZWY9IiNmYWNlIi8+PC9nPgogPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNSAxMSkiIGNsaXAtcGF0aD0idXJsKCNiKSI+PHVzZSB4bGluazpocmVmPSIjZmFjZSIvPjwvZz4KPC9nPgo8ZyBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjMTQxNDE0IiBzdHJva2Utd2lkdGg9IjEuOCI+CiAgPHBhdGggZD0iTTExIDE3NS4zNEwyNjkgNTYuNjYiLz48Y2lyY2xlIGN4PSIxMSIgY3k9IjE3NS4zNCIgcj0iNCIvPjxjaXJjbGUgY3g9IjI2OSIgY3k9IjU2LjY2IiByPSI0Ii8+CjwvZz4KPC9zdmc+Cg==">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -192,7 +192,7 @@ dialog .link{margin:12px auto 0}
   <div class="cover">
     <img class="mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgMjMyIj4KPGRlZnM+CiA8Y2xpcFBhdGggaWQ9ImEiPjxwYXRoIGQ9Ik0wIDBIMjgwVjUxLjZMMCAxODAuNFoiLz48L2NsaXBQYXRoPgogPGNsaXBQYXRoIGlkPSJiIj48cGF0aCBkPSJNMCAxODAuNEwyODAgNTEuNlYyMzJIMFoiLz48L2NsaXBQYXRoPgogPGcgaWQ9ImZhY2UiPgogICA8cmVjdCB4PSI1NCIgeT0iMzAiIHdpZHRoPSIxNzIiIGhlaWdodD0iMTcyIiByeD0iMjQiIGZpbGw9IiMxNDE0MTQiLz4KICAgPGcgZmlsbD0iI2ZmZiI+CiAgICA8Y2lyY2xlIGN4PSI5NCIgY3k9IjcwIiByPSIxMiIvPjxjaXJjbGUgY3g9IjE4NiIgY3k9IjcwIiByPSIxMiIvPgogICAgPGNpcmNsZSBjeD0iMTQwIiBjeT0iMTE2IiByPSIxMiIvPgogICAgPGNpcmNsZSBjeD0iOTQiIGN5PSIxNjIiIHI9IjEyIi8+PGNpcmNsZSBjeD0iMTg2IiBjeT0iMTYyIiByPSIxMiIvPgogICA8L2c+CiA8L2c+CjwvZGVmcz4KPGcgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPgogPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTUgLTExKSIgY2xpcC1wYXRoPSJ1cmwoI2EpIj48dXNlIHhsaW5rOmhyZWY9IiNmYWNlIi8+PC9nPgogPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNSAxMSkiIGNsaXAtcGF0aD0idXJsKCNiKSI+PHVzZSB4bGluazpocmVmPSIjZmFjZSIvPjwvZz4KPC9nPgo8ZyBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjMTQxNDE0IiBzdHJva2Utd2lkdGg9IjEuOCI+CiAgPHBhdGggZD0iTTExIDE3NS4zNEwyNjkgNTYuNjYiLz48Y2lyY2xlIGN4PSIxMSIgY3k9IjE3NS4zNCIgcj0iNCIvPjxjaXJjbGUgY3g9IjI2OSIgY3k9IjU2LjY2IiByPSI0Ii8+CjwvZz4KPC9zdmc+Cg==" alt="" draggable="false">
     <h1>Slice &amp; Dice</h1>
-    <p>5 rounds <span>·</span> 15 seconds each</p>
+    <p>5 rounds <span>·</span> 20 seconds each</p>
   </div>
   <div id="viewerMessage" role="status"><strong>This preview can’t start the game.</strong><span>Open the link in Safari or Chrome with JavaScript enabled.</span><a href="https://mingli1.github.io/slice-and-dice/">Play Slice &amp; Dice online</a></div>
   <div class="actions">
@@ -203,7 +203,7 @@ dialog .link{margin:12px auto 0}
 <section id="round" class="screen" hidden>
   <div class="goal">
     <div class="target"><div id="cube" class="cube" aria-hidden="true"></div><div id="instruction" aria-live="polite">Rolling…</div></div>
-    <div class="timeRow"><svg><use href="#clock"/></svg><div class="timeRail"><div id="timeFill"></div></div><span id="seconds">15.0</span></div>
+    <div class="timeRow"><svg><use href="#clock"/></svg><div class="timeRail"><div id="timeFill"></div></div><span id="seconds">20.0</span></div>
     <div id="roundGrade" hidden></div>
   </div>
   <div id="playfield">
@@ -229,7 +229,7 @@ dialog .link{margin:12px auto 0}
 <dialog id="modal"><div class="dialogBody"><button id="closeBtn" class="roundBtn" aria-label="Close"><svg><use href="#close"/></svg></button>
   <div id="rules" hidden><h2>How to play</h2>
     <div class="example" aria-hidden="true"><div class="cube" id="sampleDie"></div><div class="demoCut"><i></i><i></i><i></i><i></i></div></div>
-    <p>The die rolls <b>2 to 6</b>. Swipe to make that many equal pieces in <b>15 seconds</b>.</p>
+    <p>The die rolls <b>2 to 6</b>. Swipe to make that many equal pieces in <b>20 seconds</b>.</p>
     <p>Start or stop at an edge, a hole or a previous cut. Two crossing swipes can make four pieces.</p>
     <p>For a ring, swipe from the hole to the outside twice in different directions to separate a piece.</p>
     <p>Play one easy round, two medium, one hard and one very hard.</p>
@@ -1384,7 +1384,7 @@ globalThis.artComplexity = {
 'use strict';
 const $ = id => document.getElementById(id);
 const ctx = $('board').getContext('2d');
-const N = 720, VIEW = 900, PAD = (VIEW-N)/2, LIMIT = 15000, ROUNDS = 5;
+const N = 720, VIEW = 900, PAD = (VIEW-N)/2, LIMIT = 20000, ROUNDS = 5;
 const ink = '#151515';
 const reduced = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : {matches:false};
 const clamp = (v,lo,hi) => Math.max(lo,Math.min(hi,v));
