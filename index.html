@@ -1,0 +1,2028 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#ffe59c">
+<title>Slice &amp; Dice</title>
+<meta name="description" content="Roll a die, then swipe to cut an object into equal pieces. Five rounds. Fifteen seconds each.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDggMTEwIiBzdHJva2U9IiMxODIwMzUiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSIjMTgyMDM1Ij4KPHBhdGggZD0iTTEwIDM0UTEwIDI2IDE3IDIzTDUyIDdRNTYgNSA2MiA4TDk2IDI0UTEwMiAyNyAxMDIgMzRWNzVRMTAyIDgxIDk2IDg0TDYxIDEwMlE1NSAxMDUgNDkgMTAyTDE1IDg0UTkgODEgMTAgNzZaIiBmaWxsPSIjZmZmZWYzIi8+CjxwYXRoIGQ9Ik01NiA0OUw5OSAyOVY3N1E5OSA4MCA5NSA4Mkw1NyAxMDFaIiBmaWxsPSIjYTZiZmRmIiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTEzIDMwTDU1IDQ5TDk5IDMwTTU1IDQ5TDU1IDEwMSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI1Ii8+CjxnIHN0cm9rZT0ibm9uZSI+CjxlbGxpcHNlIGN4PSI1NiIgY3k9IjI2IiByeD0iMTAiIHJ5PSI1LjgiIGZpbGw9IiNmZjU0M2MiLz4KPGcgdHJhbnNmb3JtPSJtYXRyaXgoMSAuNDcgMCAxIDEwIDMwKSI+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMyIgcj0iNSIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMTMiIHI9IjUiLz48Y2lyY2xlIGN4PSIyMiIgY3k9IjI2IiByPSI1Ii8+PGNpcmNsZSBjeD0iMTIiIGN5PSIzOSIgcj0iNSIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzkiIHI9IjUiLz48L2c+CjxnIHRyYW5zZm9ybT0ibWF0cml4KDEgLS40NyAwIDEgNTYgNTApIj48Y2lyY2xlIGN4PSIxMSIgY3k9IjM4IiByPSI1Ii8+PGNpcmNsZSBjeD0iMjIiIGN5PSIyNiIgcj0iNSIvPjxjaXJjbGUgY3g9IjMzIiBjeT0iMTQiIHI9IjUiLz48L2c+PC9nPgo8L3N2Zz4K">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#182035;--paper:#fff9e6;--red:#ff593f;--yellow:#ffbe28;--green:#3cc9a1;--head:clamp(54px,9dvh,86px);color:var(--ink);font-family:ui-rounded,"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;font-size:16px;font-weight:600;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+button svg,button svg *,#notice{pointer-events:none}
+body.preview #menu .actions{display:none}
+body.preview header{visibility:hidden}
+#viewerMessage{display:none;text-align:center;width:min(89vw,355px);line-height:1.38}
+body.preview #viewerMessage{display:grid;gap:8px}
+#viewerMessage strong{font-size:1.16rem}
+#viewerMessage span{font-size:1rem;font-weight:560}
+#viewerMessage a{color:var(--ink);padding:.75rem}
+dialog:not([open]){display:none}
+dialog.legacy[open]{display:block;z-index:10;top:50%;left:50%;transform:translate(-50%,-50%);margin:0;box-shadow:0 6px var(--ink),0 0 0 150vmax #0f193e60;animation:none}
+body.modalOpen #game{pointer-events:none}
+html,body{margin:0;height:100%;overscroll-behavior:none;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+body{background:#ffe294 radial-gradient(ellipse 78% 82% at 50% 42%, #fff0bf 0%,#ffe59c 63%,#ffdb80 100%)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(#df982850 1.1px,transparent 1.4px) 50% 50%/15px 15px;mask-image:radial-gradient(ellipse at 50% 48%,transparent 8%,#0009 88%)}
+button{border:none;font:inherit;background:none;color:inherit;cursor:pointer;touch-action:manipulation;padding:0;display:flex;align-items:center;justify-content:center;gap:9px;font-weight:800;letter-spacing:-.025em;transition:transform 130ms,box-shadow 130ms,background 130ms,opacity 120ms}
+button:focus-visible{outline:3px solid #2063db;outline-offset:4px}
+button:disabled{opacity:.46;cursor:default}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.35;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+#game{position:relative;height:100%;height:100dvh;margin:0 auto;width:100%;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);display:flex;flex-direction:column}
+header{height:var(--head);flex:none;display:flex;align-items:center;justify-content:space-between;padding:clamp(5px,1.4dvh,14px) clamp(16px,4.6vw,52px) 0;position:relative;z-index:1}
+#best,#record{font-weight:800;display:flex;align-items:center;gap:7px;letter-spacing:-.025em}
+#best{font-size:clamp(1.06rem,2.3dvh,1.32rem)}
+#best svg{width:1.38em;height:1.38em}
+#bestScore{font-variant-numeric:tabular-nums}
+.roundBtn,.secondary{background:var(--paper);border:2.6px solid var(--ink);box-shadow:0 3px var(--ink);border-radius:100px}
+.roundBtn{width:clamp(43px,5.8dvh,50px);aspect-ratio:1}
+.roundBtn svg{width:52%;height:52%}
+.screen{width:100%;min-height:0;flex:1;display:flex;flex-direction:column;align-items:center;position:relative}
+#menu{justify-content:center;gap:clamp(10px,3.1dvh,36px);padding-bottom:clamp(14px,5dvh,76px)}
+.cover{position:relative;width:min(97vw,49dvh,495px);aspect-ratio:1/1.275;flex:none;animation:enter 370ms cubic-bezier(.2,.9,.26,1.14)}
+h1{padding:0;margin:0;width:94%;position:absolute;top:0;left:3%;transform:rotate(-1deg);z-index:1}
+.cover img{width:100%;display:block;pointer-events:none}
+.fruit{position:absolute;width:98%;left:1%;bottom:0;animation:float 4.6s ease-in-out infinite}
+.fruit .looseDie{position:absolute;right:2%;top:-2%;width:23%;transform:rotate(15deg);animation:tilt 3.6s ease-in-out infinite}
+.actions{display:flex;flex-direction:column;gap:clamp(8px,1.8dvh,20px);align-items:center}
+.primary{font-size:clamp(1.3rem,3.2dvh,1.72rem);font-weight:850;min-height:clamp(54px,7.6dvh,74px);width:min(69vw,310px);border-radius:100px;background:var(--ink);box-shadow:0 5px 0 #080f20;color:#fffbed;border:3px solid #10172a;gap:12px;line-height:1.1;letter-spacing:-.03em}
+.primary svg{width:1em;height:1em}
+.link{min-height:44px;padding:3px 12px;gap:7px;font-size:1.03rem;font-weight:750}
+.link svg{width:20px;height:20px}
+@media(hover:hover){
+.primary:hover{transform:translateY(-2px);box-shadow:0 7px 0 #080f20;background:#28344c}
+.roundBtn:hover,.secondary:enabled:hover, .resultRow:hover{background:white;transform:translateY(-1px)}
+.link:hover{text-decoration:underline;text-underline-offset:4px}}
+.primary:active,.roundBtn:active,.secondary:enabled:active{box-shadow:0 1px var(--ink);transform:translateY(3px)}
+.link:active{opacity:.65}
+@keyframes enter{from{transform:translateY(12px) scale(.95);opacity:0}to{transform:none;opacity:1}}
+@keyframes tilt{0%,100%{transform:rotate(12deg)}50%{transform:translate(3px,-6px) rotate(22deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#game.inGame header{width:min(100%,610px);padding-inline:clamp(16px,5vw,30px);margin:auto}
+#progress{position:absolute;left:50%;transform:translateX(-50%);font-size:clamp(1.15rem,2.6dvh,1.42rem);letter-spacing:-.045em;font-weight:850;white-space:nowrap}
+.of{opacity:.55}
+#round{--lane:min(87vw,445px);text-align:center}
+.goal{display:flex;flex-direction:column;width:var(--lane);align-items:center;gap:clamp(8px,2dvh,20px);padding-top:clamp(12px,4dvh,45px);flex:none}
+.target{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3.8vw,19px);font-size:clamp(1.55rem, min(4.35dvh,7.5vw),2.55rem);letter-spacing:-.055em;font-weight:850;line-height:1.16;white-space:nowrap}
+.cube{width:clamp(46px,7.2dvh,71px);aspect-ratio:1;border-radius:23%;background:#fffdf4;box-shadow:inset 0 -4px #cdd7e6,0 3px 0 var(--ink);border:3px solid var(--ink);position:relative;flex:none}
+.cube i{position:absolute;border-radius:50%;width:16%;height:16%;background:var(--ink);transform:translate(-50%,-50%)}
+.timeRow{display:flex;align-items:center;gap:9px;width:100%;height:25px;font-size:1.08rem;font-weight:800}
+.timeRow svg{width:22px;height:22px}
+.timeRail{flex:auto;height:13px;border:2.5px solid var(--ink);background:#fff8e0;border-radius:99px;overflow:hidden}
+#timeFill{height:100%;background:var(--green);transform-origin:0 50%;transition:background .15s}
+#seconds{min-width:3.7ch;text-align:right;font-variant-numeric:tabular-nums}
+#playfield{width:100%;position:relative;flex:1;min-height:0;display:grid;place-items:center;touch-action:none;-webkit-touch-callout:none;overflow:hidden;cursor:crosshair}
+#surface{position:relative;width:var(--board,320px);height:var(--board,320px);pointer-events:none}
+#board,#labels{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+#board{filter:drop-shadow(0 7px 0 #713f101c)}
+#notice{position:absolute;bottom:2%;left:50%;font-size:.98rem;background:var(--ink);color:white;border-radius:26px;white-space:nowrap;padding:9px 18px;transform:translate(-50%,4px);opacity:0;transition:opacity .12s, transform .12s}
+#notice.show{opacity:1;transform:translate(-50%,0)}
+.foot{width:var(--lane);flex:none;display:grid;align-content:center;height:clamp(108px,18dvh,172px);padding-bottom:clamp(8px,4dvh,44px)}
+#controls{display:flex;justify-content:space-between;align-items:center}
+#slots{display:flex;gap:5px}
+#slots i{width:clamp(16px,4.5vw,22px);height:12px;border:2px solid var(--ink);background:#fff7dd;border-radius:4px}
+#slots i.on{background:var(--red)}
+#count{font-size:1.1rem;letter-spacing:-.025em;margin-top:6px;text-align:left;font-weight:780}
+.secondary{font-size:1.08rem;height:50px;min-width:118px}
+#after{display:flex;flex-direction:column;align-items:center;gap:clamp(9px,1.8dvh,20px);animation:enter .28s ease-out}
+#explain{font-size:1rem;letter-spacing:-.025em}
+#roundGrade{line-height:1;height:25px;font-size:1.2rem;font-weight:750;letter-spacing:-.035em}
+#roundGrade strong{font-size:1.35em}
+.share{position:absolute;font-weight:850;letter-spacing:-.03em;line-height:1;font-size:clamp(.84rem, min(1.98dvh,3.9vw),1.1rem);background:var(--paper);border:2px solid var(--ink);border-radius:40px;padding:.28em .43em;white-space:nowrap;transform:translate(-50%,-50%);box-shadow:0 2px 0 var(--ink);animation:pop .26s ease-out}
+@keyframes pop{from{transform:translate(-50%,-50%) scale(.45);opacity:0}}
+dialog{background:var(--paper);color:var(--ink);position:fixed;border-radius:27px;border:3px solid var(--ink);padding:0;box-shadow:0 6px var(--ink);width:min(91vw,410px);max-height:88dvh;overscroll-behavior:contain;overflow:auto}
+dialog[open]{animation:enter .19s ease-out}
+dialog::backdrop{background:#0f193e60;backdrop-filter:blur(4px)}
+.dialogBody{padding:27px clamp(20px,5vw,30px) 30px}
+#closeBtn{position:absolute;right:12px;top:12px;width:38px;border:none;box-shadow:none}
+h2{font-size:1.65rem;font-weight:850;line-height:1.1;letter-spacing:-.05em;margin:0 0 22px}
+p{font-size:1.02rem;line-height:1.45;letter-spacing:-.02em;font-weight:520;margin:14px 0 0}
+dialog .primary{margin:24px auto 5px;min-height:54px;font-size:1.25rem;width:100%}
+dialog .link{margin:18px auto 0}
+#paused{padding-top:9px;text-align:center}
+#paused h2{margin:0 0 32px}
+.example{display:flex;gap:32px;align-items:center;justify-content:center;margin:27px 0}
+.example .cube{transform:rotate(-11deg);width:54px}
+.demoCut{display:grid;grid-template:1fr 1fr/1fr 1fr;width:65px;height:65px;gap:5px;transform:rotate(9deg)}
+.demoCut i{background:var(--red);border:2.5px solid var(--ink);border-radius:5px;animation:cut 2.6s infinite ease-in-out}
+@keyframes cut{0%,18%,100%{transform:scale(1.12)}50%,80%{transform:scale(.87)}}
+#report{justify-content:center;gap:clamp(14px,3dvh,32px);padding:0 0 2.7dvh;width:min(91vw,460px);margin:0 auto}
+.summary{text-align:center;animation:enter .3s}
+.summary h2{margin:0;font-size:clamp(1.28rem,3dvh,1.7rem)}
+#overall{font-weight:900;font-size:clamp(3rem,9dvh,5.8rem);line-height:1.12;letter-spacing:-.065em}
+#overall small{font-size:.4em;letter-spacing:-.04em;margin-left:5px}
+#record{justify-content:center;gap:5px;font-size:1rem}
+#recap{border-radius:23px;overflow:hidden;border:2.7px solid var(--ink);background:var(--paper);box-shadow:0 4px var(--ink);width:100%;display:grid;grid-template-rows:repeat(5,1fr)}
+.resultRow{display:flex;text-align:left;width:100%;min-height:0;padding:clamp(5px,1.1dvh,12px) clamp(10px,4vw,22px);font-size:1.02rem;gap:clamp(8px,2.9vw,16px)}
+.resultRow+.resultRow{border-top:1.6px solid #18203530}
+.resultRow img{width:clamp(34px,6.3dvh,63px)}
+.resultRow span{flex:1;line-height:1.2}
+.resultRow small{margin-top:3px;display:block;font-size:.85rem;font-weight:600;opacity:.78;letter-spacing:-.012em}
+.resultRow strong{font-size:1.28rem;letter-spacing:-.04em;font-weight:850}
+.resultRow svg{width:18px;height:18px}
+#report .primary{font-size:1.3rem}
+#detail{text-align:center}
+#detail h2{margin-top:6px;padding:0 24px}
+#replay{width:min(100%,42dvh);aspect-ratio:1;position:relative;margin:0 auto}
+#replay img{width:100%;display:block}
+#replay .share{font-size:.78rem;padding:.23em .38em;box-shadow:0 1px var(--ink)}
+#detail h2{font-size:clamp(1.2rem,5vw,1.55rem)}
+@media(max-height:680px){
+  #menu{gap:1.4dvh;padding-bottom:1dvh}.cover{width:min(91vw,47dvh)}.actions{gap:8px}
+  .goal{padding-top:1.5dvh}.foot{padding-bottom:12px}.target{font-size:1.5rem}
+  #report{gap:2.7dvh}.resultRow{padding-block:4px}.resultRow img{width:clamp(29px,6.3dvh,48px)}.resultRow small{font-size:.81rem;margin:0}.resultRow span{font-size:.94rem}
+  #report .primary{min-height:48px}
+}
+@media(max-height:500px) and (orientation:landscape){
+  :root{--head:44px}.roundBtn{width:38px}.goal{padding-top:0;gap:5px}.cube{width:37px}
+  #menu{flex-direction:row;gap:6vw}.cover{width:min(40vw,57dvh)}.primary{width:min(36vw,240px);min-height:46px}
+  #round{flex-direction:row;align-items:center;--lane:34vw;justify-content:flex-start}.goal{position:absolute;top:10%;left:6vw}.target{font-size:1.27rem}
+  #playfield{height:100%;width:53vw;position:absolute;right:0;top:0}.foot{position:absolute;bottom:10%;left:6vw;height:auto}.secondary{min-width:82px;font-size:.95rem;gap:2px}
+  #report{display:grid;width:92%;max-width:none;grid-template-columns:4fr 5fr;grid-template-rows:1fr 1fr;gap:6px 3vw}#recap{grid-column:2;grid-row:1/3}
+  .resultRow{padding:4px 8px}.resultRow img{width:30px}#report .actions{gap:3px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@supports not (height:100dvh){
+  :root{--head:9vh}
+  header{padding:6px 16px}
+  .cover{width:min(95vw,46vh);height:min(121vw,59vh)}
+  .roundBtn{width:44px;height:44px}
+  .cube{width:52px;height:52px}
+  .primary{min-height:56px;font-size:1.35rem}
+  .goal{padding-top:2vh;gap:10px}
+  .target{font-size:1.55rem}
+  .foot{height:18vh;padding-bottom:2vh}
+  dialog{max-height:88vh}
+  #replay{width:min(100%,42vh)}
+  .resultRow img{width:6vh}
+  #report{gap:2vh}
+  #overall{font-size:8vh}
+}
+@media(max-height:500px) and (orientation:portrait){
+  #menu{padding-bottom:0}
+  .cover{width:min(78vw,42vh)}
+  .goal{padding-top:3px;gap:6px}.cube{width:34px}
+  .foot{height:93px;padding-bottom:7px}
+  #report{gap:6px;padding-bottom:0}
+  .summary h2,#record{display:none}
+  #overall{font-size:2.2rem}
+  #report .actions{gap:0}
+  .resultRow img{width:27px}
+}
+</style>
+</head>
+<body class="preview">
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="sound-on" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z" fill="currentColor"/><path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+<symbol id="sound-off" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z" fill="currentColor"/><path d="m16 10 5 5m0-5-5 5"/></symbol>
+<symbol id="trophy" viewBox="0 0 24 24"><path d="M6 5H2q0 7 6 7m10-7h4q0 7-6 7M12 16v4M7 21h10"/><path fill="#ffbd2a" d="M6 3h12c0 8-1.5 13-6 13S6 11 6 3Z"/><path stroke="#fff7dc" stroke-width="1.7" d="M9 6l.35 3"/></symbol>
+<symbol id="undo" viewBox="0 0 24 24"><path d="m9 4-6 6 6 6M4 10h9q7 0 7 9"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4.5" d="M8 5.5v13m8-13v13"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path stroke-width="2.7" d="M5 4.4Q5 2 7 3L20 11Q22 12 20 13L7 21Q5 22 5 19.6Z" fill="currentColor"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="8.4"/><path d="M10 2h4M12 2v3m7 1 1.3-1.5M12 9v5l3 1.5"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9a2.6 2.6 0 1 1 4 2.1q-1.5.9-1.5 2.2M12 17h.01"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="M3 10 12 2l9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="again" viewBox="0 0 24 24"><path d="M4.5 11a8 8 0 1 1 2 6M4 5v6h6"/></symbol>
+</svg>
+<main id="game">
+<header>
+  <div id="best"><svg><use href="#trophy"/></svg>Best <span id="bestScore">—</span></div>
+  <button id="pauseBtn" class="roundBtn" aria-label="Pause game" hidden><svg><use href="#pause"/></svg></button>
+  <button id="homeBtn" class="roundBtn" aria-label="Main menu" hidden><svg><use href="#home"/></svg></button>
+  <div id="progress" hidden>Round <span id="roundNumber">1</span><span class="of"> / 5</span></div>
+  <button id="audioBtn" class="roundBtn" aria-label="Mute sound" aria-pressed="true"><svg><use href="#sound-on"/></svg></button>
+</header>
+<section id="menu" class="screen">
+  <div class="cover">
+    <h1><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgNDEwIDI1MSIgZmlsbD0iIzE5MjAzMyIgc3Ryb2tlPSIjMTkyMDMzIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CjxkZWZzPgo8cGF0aCBpZD0icyIgZD0iTTcyIDE0IFE1OCAtNCAzMiAwIEM3IDMgLTEgMTYgMSAzMyBTMTggNTQgMzQgNTggUTQ2IDYwIDQ0IDY2IEM0MiA3MyAyNCA3MSAxMSA1OSBMLTIgNzkgUTE2IDk3IDQ0IDkzIEM2MyA5MCA3NSA3OSA3MyA2MCBRNzIgNDMgNDcgMzcgQzMxIDMzIDI3IDMxIDI5IDI2IFEzMyAxOSA2MCAzMiBaIi8+CjxwYXRoIGlkPSJsIiBkPSJNMCAxIEgyOSBWNjUgSDYyIFY5MiBIMFoiLz4KPHBhdGggaWQ9ImkiIGQ9Ik0wIDEgSDMwIFY5MiBIMFoiLz4KPHBhdGggaWQ9ImMiIGQ9Ik04MyAyMiBRNzAgLTMgNDEgMCBDLTEzIDQgLTE1IDkxIDQwIDk0IFE3MiA5NiA4NCA2OCBMNjEgNTQgUTU3IDY4IDQ1IDY4IEMyNCA2OCAyNCAyNSA0NSAyNSBRNTcgMjUgNjAgMzYgWiIvPgo8cGF0aCBpZD0iZSIgZD0iTTAgMUg2OFYyNUgyOFYzNUg2M1Y1N0gyOFY2N0g2OVY5MkgwWiIvPgo8cGF0aCBpZD0iZCIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMCAxSDM2IEMxMDEgMCAxMDAgOTIgMzcgOTJIMFpNMjkgMjZWNjdIMzUgQzYwIDY3IDYwIDI2IDM1IDI2WiIvPgo8ZyBpZD0ic2xpY2UiPgo8dXNlIHhsaW5rOmhyZWY9IiNzIi8+PHVzZSB4bGluazpocmVmPSIjbCIgeD0iNzkiLz48dXNlIHhsaW5rOmhyZWY9IiNpIiB4PSIxNDciLz48dXNlIHhsaW5rOmhyZWY9IiNjIiB4PSIxODEiLz48dXNlIHhsaW5rOmhyZWY9IiNlIiB4PSIyNzAiLz4KPC9nPgo8ZyBpZD0iZGljZSI+PHVzZSB4bGluazpocmVmPSIjZCIvPjx1c2UgeGxpbms6aHJlZj0iI2kiIHg9Ijg3Ii8+PHVzZSB4bGluazpocmVmPSIjYyIgeD0iMTIxIi8+PHVzZSB4bGluazpocmVmPSIjZSIgeD0iMjEwIi8+PC9nPgo8ZyBpZD0iYW1wIj4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNTEgNzMgTDQ1IDY2IFEzNCA3NCAyMCA3MSBDLTQgNjcgLTQgNDQgMTQgMzQgQy0yIDE1IDE0IC0yIDMyIDAgUTU2IDIgNTIgMjAgUTUxIDMwIDM5IDM2IEw0NiA0MyBMNTEgMzMgTDY2IDM5IEw1NyA1NCBMNjYgNjMgWiBNMjYgMjIgTDI5IDI2IEM0MiAxNyAzMCAxMSAyNiAxNyBRMjUgMTkgMjYgMjIgTTI0IDQ1IFExNCA1MSAyMyA1NiBRMjggNTkgMzQgNTVaIi8+CjwvZz4KPC9kZWZzPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDEgMTIxKSByb3RhdGUoLTcpIHNrZXdYKC0xMCkgdHJhbnNsYXRlKC0xNjggLTk4KSI+Cjx1c2UgeGxpbms6aHJlZj0iI3NsaWNlIiB5PSI4IiBzdHJva2Utd2lkdGg9IjEwIi8+Cjx1c2UgeGxpbms6aHJlZj0iI3NsaWNlIiBmaWxsPSIjZmZmZWYwIiBzdHJva2Utd2lkdGg9IjkiIHBhaW50LW9yZGVyPSJzdHJva2UiLz4KPHVzZSB4bGluazpocmVmPSIjc2xpY2UiIGZpbGw9IiNmZmZlZjAiIHN0cm9rZT0ibm9uZSIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2OSA5OSkgc2NhbGUoMS4wMiAxKSI+Cjx1c2UgeGxpbms6aHJlZj0iI2RpY2UiIHk9IjgiIHN0cm9rZS13aWR0aD0iMTAiLz4KPHVzZSB4bGluazpocmVmPSIjZGljZSIgZmlsbD0iI2ZmNTkzZSIgc3Ryb2tlLXdpZHRoPSI5IiBwYWludC1vcmRlcj0ic3Ryb2tlIi8+Cjx1c2UgeGxpbms6aHJlZj0iI2RpY2UiIGZpbGw9IiNmZjU5M2UiIHN0cm9rZT0ibm9uZSIvPgo8cGF0aCBkPSJNOCAyMFY5SDMyTTk1IDE5VjlIMTAxTTE0OSAxM1ExNTggNyAxNzAgOE0yMTggMjBWOUgyNDEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmYWI3ZCIgc3Ryb2tlLXdpZHRoPSI0Ii8+CjwvZz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTEwIDExMykgcm90YXRlKC02IDMzIDM2KSBzY2FsZSgxLjAyKSI+Cjx1c2UgeGxpbms6aHJlZj0iI2FtcCIgeT0iNSIgc3Ryb2tlLXdpZHRoPSI5Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2FtcCIgc3Ryb2tlLXdpZHRoPSI4IiBmaWxsPSIjZmZjNTMxIi8+PHVzZSB4bGluazpocmVmPSIjYW1wIiBzdHJva2U9Im5vbmUiIGZpbGw9IiNmZmM1MzEiLz4KPC9nPjwvZz4KPC9zdmc+Cg==" alt="Slice &amp; Dice" draggable="false"></h1>
+    <div class="fruit"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MjAgMzA1IiBzdHJva2U9IiMxODIwMzUiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIj4KPCEtLSBTbWFsbCBtb3Rpb24gYWNjZW50cyBzdGF5IGJlaGluZCB0aGUgY3V0LiAtLT4KPHBhdGggZD0iTTU0IDEyMUwzMSAxMTRNNjggOTZMNTAgNzlNMzMzIDE5NkwzNTMgMjAzTTMxOSAyMTdMMzMyIDIzMyIgc3Ryb2tlLXdpZHRoPSI1Ii8+CjxwYXRoIGQ9Ik03OSA0MlE3OSA1NyA5NCA1OVE3OSA2MSA3OSA3N1E3NyA2MiA2MiA1OVE3NyA1NyA3OSA0MlogTTM2NSAxMzRRMzY1IDE1MCAzODAgMTUxUTM2NSAxNTMgMzY1IDE2OVEzNjMgMTU0IDM0OSAxNTFRMzYzIDE0OSAzNjUgMTM0WiIgZmlsbD0iI2ZmZmRmMSIgc3Ryb2tlLXdpZHRoPSI0Ii8+CjxnIGlkPSJ1cHBlciI+CjxwYXRoIGQ9Ik0xNjUgOTJRMTY0IDc1IDE0OSA2MEwxNTEgNTNRMTc2IDYyIDE4MCA4NloiIGZpbGw9IiNiODZhMzciLz4KPHBhdGggZD0iTTE3MCA2OUMxNjkgMjMgMjA3IDEyIDIzOCAxNFEyMjUgNzUgMTcwIDY5WiIgZmlsbD0iIzc4ZGI2NiIvPgo8cGF0aCBkPSJNMTcxIDY3UTIxNCA3NiAyMzMgMjJRMjEyIDU2IDE3MSA2NyIgc3Ryb2tlPSJub25lIiBmaWxsPSIjMjlhYjcyIi8+CjxwYXRoIGQ9Ik0xNzAgNjlRMTg5IDUxIDIxMCAzOSIgc3Ryb2tlLXdpZHRoPSI1Ii8+CjxwYXRoIGQ9Ik04NiAxOTBDNTkgMTE5IDk2IDQ5IDE2NCA4M0MyMDEgNjIgMjMxIDcyIDI0OCA5MFoiIGZpbGw9IiNmZjU2M2YiLz4KPHBhdGggZD0iTTg4IDE4N1E4MCAxNjIgODMgMTQwUTkxIDE2MyAxMDQgMTc3TDIzOSA5NUw5MCAxODYiIGZpbGw9IiNkYzMwNDQiIHN0cm9rZT0ibm9uZSIvPgo8cGF0aCBkPSJNMTQ1IDg2UTE2NSA5NSAxODMgODYiIHN0cm9rZS13aWR0aD0iNSIvPgo8cGF0aCBkPSJNMTA1IDEzMFExMTEgMTA5IDEzMSAxMDUiIHN0cm9rZT0iI2ZmZjRkOCIgc3Ryb2tlLXdpZHRoPSIxMCIvPgo8Y2lyY2xlIGN4PSIxMDEiIGN5PSIxNDgiIHI9IjQuNyIgZmlsbD0iI2ZmZjRkOCIgc3Ryb2tlPSJub25lIi8+CjwvZz4KPGcgaWQ9Imxvd2VyIj4KPHBhdGggZD0iTTEyMiAyMjVMMjg5IDEyMkMzNDIgMTcxIDI3OSAyOTQgMjIwIDI2NEMxODUgMjc4IDE1MyAyNjkgMTIyIDIyNVoiIGZpbGw9IiNmZjUwM2UiLz4KPHBhdGggZmlsbD0iI2Q1MmI0NCIgc3Ryb2tlPSJub25lIiBkPSJNMjgzIDEzOEMzMTYgMTY5IDI2NyAyODUgMjA0IDI0N1ExNzQgMjU5IDEzMiAyMzJRMTczIDI4MSAyMjAgMjYxUTI2NSAyODQgMjk1IDIwOFEzMTkgMTQ3IDI4MyAxMzhaIi8+CjxwYXRoIGQ9Ik0yMjQgMjQ2UTIxOCAyNTIgMjIwIDI2NCIgc3Ryb2tlLXdpZHRoPSI1Ii8+CjxwYXRoIGQ9Ik0xMjIgMjI1TDI4OSAxMjJDMzA3IDE0NyAyNjkgMTgyIDIyNSAyMDlTMTM4IDI0OSAxMjIgMjI1WiIgZmlsbD0iI2ZmZjNjMiIvPgo8cGF0aCBkPSJNMTQ3IDIyN1EyMjEgMjMwIDI4OCAxNDNRMjgzIDE3NCAyMjAgMjA5UTE3NCAyMzUgMTQ3IDIyN1oiIGZpbGw9IiNmZmNkNmMiIHN0cm9rZT0ibm9uZSIvPgo8cGF0aCBkPSJNMTkzIDE5NVExODAgMTk0IDE4MSAyMDRDMTg0IDIxMyAxOTkgMjAxIDIwMSAxOTRaTTIyMyAxODBDMjI1IDE2OCAyNDIgMTUyIDI0MyAxNjZRMjQ0IDE3NiAyMjMgMTgwWiIgZmlsbD0iIzE4MjAzNSIgc3Ryb2tlPSJub25lIi8+CjwvZz4KPCEtLSBKdWljZSAtLT4KPGcgZmlsbD0iI2ZmNjg0MyIgc3Ryb2tlLXdpZHRoPSI0LjUiPgo8cGF0aCBkPSJNOTcgMjMxUTg0IDI3MCA3MSAyNjBRNTcgMjQ5IDk3IDIzMVoiLz48cGF0aCBkPSJNMTEwIDI1MFExMjQgMjc0IDExMSAyNzVRMTAwIDI3NCAxMTAgMjUwWiIvPgo8cGF0aCBkPSJNMjQ3IDcyUTI0NSA0MiAyNjAgNDNRMjcyIDQ2IDI0NyA3MloiLz4KPC9nPgo8ZyBmaWxsPSIjZmZmZGYzIiBzdHJva2Utd2lkdGg9IjMuOCI+CjxwYXRoIGQ9Ik0yNjQgOTNRMjgwIDkzIDI5NSA3NFEyODEgOTQgMjkxIDEwN1EyNzggOTkgMjYwIDExNVEyNzAgMTAwIDI2NCA5M1oiLz4KPC9nPgo8IS0tIEJsYWRlIHRyYWlsIC0tPgo8cGF0aCBkPSJNMTQgMjU3UTExOSAxODUgMzUzIDU3UTEwNSAyMjMgMTQgMjU3WiIgZmlsbD0id2hpdGUiIHN0cm9rZT0ibm9uZSIvPgo8cGF0aCBkPSJNMTIgMjU3UTEwMyAxOTAgMjQ0IDExM003MiAyMzBRMTUzIDE5NCAyODQgMTA1IiBzdHJva2Utd2lkdGg9IjMuNSIvPgo8L3N2Zz4K" alt="" draggable="false"><img class="looseDie" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDggMTEwIiBzdHJva2U9IiMxODIwMzUiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSIjMTgyMDM1Ij4KPHBhdGggZD0iTTEwIDM0UTEwIDI2IDE3IDIzTDUyIDdRNTYgNSA2MiA4TDk2IDI0UTEwMiAyNyAxMDIgMzRWNzVRMTAyIDgxIDk2IDg0TDYxIDEwMlE1NSAxMDUgNDkgMTAyTDE1IDg0UTkgODEgMTAgNzZaIiBmaWxsPSIjZmZmZWYzIi8+CjxwYXRoIGQ9Ik01NiA0OUw5OSAyOVY3N1E5OSA4MCA5NSA4Mkw1NyAxMDFaIiBmaWxsPSIjYTZiZmRmIiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTEzIDMwTDU1IDQ5TDk5IDMwTTU1IDQ5TDU1IDEwMSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI1Ii8+CjxnIHN0cm9rZT0ibm9uZSI+CjxlbGxpcHNlIGN4PSI1NiIgY3k9IjI2IiByeD0iMTAiIHJ5PSI1LjgiIGZpbGw9IiNmZjU0M2MiLz4KPGcgdHJhbnNmb3JtPSJtYXRyaXgoMSAuNDcgMCAxIDEwIDMwKSI+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMyIgcj0iNSIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMTMiIHI9IjUiLz48Y2lyY2xlIGN4PSIyMiIgY3k9IjI2IiByPSI1Ii8+PGNpcmNsZSBjeD0iMTIiIGN5PSIzOSIgcj0iNSIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzkiIHI9IjUiLz48L2c+CjxnIHRyYW5zZm9ybT0ibWF0cml4KDEgLS40NyAwIDEgNTYgNTApIj48Y2lyY2xlIGN4PSIxMSIgY3k9IjM4IiByPSI1Ii8+PGNpcmNsZSBjeD0iMjIiIGN5PSIyNiIgcj0iNSIvPjxjaXJjbGUgY3g9IjMzIiBjeT0iMTQiIHI9IjUiLz48L2c+PC9nPgo8L3N2Zz4K" alt="" draggable="false"></div>
+  </div>
+  <div id="viewerMessage" role="status"><strong>This preview can’t start the game.</strong><span>Open the link in Safari or Chrome with JavaScript enabled.</span><a href="https://mingli1.github.io/slice-and-dice/">Play Slice &amp; Dice online</a></div>
+  <div class="actions">
+    <button id="playBtn" class="primary"><svg><use href="#play"/></svg>Play</button>
+    <button id="helpBtn" class="link"><svg><use href="#help"/></svg>How to play</button>
+  </div>
+</section>
+<section id="round" class="screen" hidden>
+  <div class="goal">
+    <div class="target"><div id="cube" class="cube" aria-hidden="true"></div><div id="instruction" aria-live="polite">Rolling…</div></div>
+    <div class="timeRow"><svg><use href="#clock"/></svg><div class="timeRail"><div id="timeFill"></div></div><span id="seconds">15.0</span></div>
+    <div id="roundGrade" hidden></div>
+  </div>
+  <div id="playfield">
+    <div id="surface">
+      <canvas id="board" width="900" height="900" aria-label="Swipe across the object to cut it"></canvas>
+      <div id="labels"></div>
+    </div>
+    <div id="notice" role="status"></div>
+  </div>
+  <div class="foot">
+    <div id="controls">
+      <div class="status"><div id="slots"></div><div id="count">1 piece</div></div>
+      <button id="undoBtn" class="secondary" disabled><svg><use href="#undo"/></svg>Undo</button>
+    </div>
+    <div id="after" hidden><div id="explain"></div><button id="nextBtn" class="primary">Next round</button></div>
+  </div>
+</section>
+<section id="report" class="screen" hidden>
+  <div class="summary"><h2>Final score</h2><div id="overall"></div><div id="record"></div></div>
+  <div id="recap"></div>
+  <div class="actions"><button id="againBtn" class="primary"><svg><use href="#again"/></svg>Play again</button><button class="link" id="scoreBtn"><svg><use href="#help"/></svg>How scoring works</button></div>
+</section>
+</main>
+<dialog id="modal"><div class="dialogBody"><button id="closeBtn" class="roundBtn" aria-label="Close"><svg><use href="#close"/></svg></button>
+  <div id="rules" hidden><h2>How to play</h2>
+    <div class="example" aria-hidden="true"><div class="cube" id="sampleDie"></div><div class="demoCut"><i></i><i></i><i></i><i></i></div></div>
+    <p>The die rolls <b>2 to 6</b>. You have <b>15 seconds</b> to make that many equal pieces.</p>
+    <p>Swipe from edge to edge. You can stop at an earlier cut or cross it to split several pieces at once.</p>
+    <p>Two crossing cuts can make <b>four pieces</b>. The round ends when you hit the target or run out of time.</p>
+    <button class="primary" id="readyBtn">Got it</button>
+  </div>
+  <div id="paused" hidden><h2>Paused</h2><button id="resumeBtn" class="primary"><svg><use href="#play"/></svg>Resume</button><button id="leaveBtn" class="link">End game</button></div>
+  <div id="scoringInfo" hidden><h2>Scoring</h2><p>Equal areas earn <b>100 points</b>. We measure how far each piece is from its ideal share. Bigger misses cost more.</p>
+  <p>Irregular outlines, gaps, asymmetry and higher rolls allow more error. A <b>1.5× tolerance</b> means we divide the area error by 1.5.</p>
+  <p>Missing pieces reduce the score. No cut earns zero. Your final score is the average of all five rounds.</p></div>
+  <div id="detail" hidden></div>
+  <div id="loadError" hidden><h2>Couldn’t load this round</h2><p>Try again in your browser. If you’re viewing a file preview, open the game in Safari or Chrome.</p><button id="retryBtn" class="primary">Retry</button><button id="backBtn" class="link">Main menu</button></div>
+</div></dialog>
+<script>
+/* Original vector silhouettes. The host supplies the 100-unit viewBox and ink. */
+(() => {
+  const ink='#182035', stone='#56648e', lilac='#9b88ef', plum='#7658c3',
+    blue='#46a2fa', azure='#2770d2', sky='#a3e5ff', pale='#edf6ff', shade='#becde4',
+    mint='#39d1b6', teal='#0c9d95', green='#8bd770', leaf='#3fa86c',
+    lemon='#ffd459', gold='#ffa839', orange='#ff8e44', coral='#ff6555', red='#d73d54',
+    pink='#fa86b1', berry='#d95291', white='#ffffff', cream='#fff4cd'
+  const art=[]
+  const obj=(name,...layers)=>art.push({name,body:layers.join('')})
+  const attr=(fill,w)=>' fill="'+fill+'"'+(w===0?' stroke="none"':w?' stroke-width="'+w+'"':'')
+  const path=(fill,d,w)=>'<path'+attr(fill,w)+' d="'+d+'"/>'
+  const flat=(fill,d)=>path(fill,d,0)
+  const line=(d,stroke=ink,w=3.5)=>'<path fill="none" stroke="'+stroke+'" stroke-width="'+w+'" d="'+d+'"/>'
+  const gleam=(d,w=3.2)=>line(d,white,w)
+  const circ=(fill,x,y,r,w)=>'<circle'+attr(fill,w)+' cx="'+x+'" cy="'+y+'" r="'+r+'"/>'
+  const oval=(fill,x,y,rx,ry,w)=>'<ellipse'+attr(fill,w)+' cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'"/>'
+  const box=(fill,x,y,b,h,r=0,w)=>'<rect'+attr(fill,w)+' x="'+x+'" y="'+y+'" width="'+b+'" height="'+h+'" rx="'+r+'"/>'
+  const twist=(a,...items)=>'<g transform="rotate('+a+' 50 50)">'+items.join('')+'</g>'
+  const dot=(x,y,r=2)=>circ(ink,x,y,r,0)
+  const shine=(x,y,r=2.5)=>circ(white,x,y,r,0)
+
+  obj('Camera',
+    box(coral,15,20,15,10,3),path(pale,'M34 30 39 16H62L68 30Z'),
+    box(pale,6,26,88,56,9),box(shade,11,71,78,9,3,0),
+    box(mint,6,39,88,29,0),flat(teal,'M51 41H92V66H38Z'),
+    circ(shade,50,53,23),circ(stone,50,53,16.5),
+    flat(ink,'M35 54A16 16 0 0 0 66 54Q52 66 35 54Z'),circ(sky,50,53,8,0),
+    shine(45,48,4),shine(55,56,2),line('M78 33H84'),circ(lemon,19,49,4,2.5))
+
+  obj('Gamepad',
+    twist(-6, path(lilac,'M25 18Q32 13 43 21H57Q68 13 75 18L80 32H20Z'),
+      path(pale,'M36 66H64L75 80Q83 88 90 82Q96 78 94 67L86 37Q83 24 68 24H32Q17 24 14 37L6 67Q4 78 10 82Q17 88 25 80Z'),
+      flat(shade,'M9 66Q12 79 23 72L34 59H66L77 72Q88 79 91 65Q96 83 82 83Q78 82 74 77L65 64H35L24 78Q16 87 10 80Q6 75 9 66Z'),
+      path(stone,'M25 34H34V41H41V50H34V57H25V50H18V41H25Z',2.8),
+      circ(coral,76,41,6,2.8),circ(lemon,63,50,6,2.8),
+      line('M46 35H54',stone,3)))
+
+  obj('Cassette',twist(-9,box(lilac,7,21,86,58,6),
+    box(cream,14,28,72,35,3,2.8),box(coral,15.5,43,69,7,0,0),box(gold,15.5,50,69,6,0,0),
+    line('M24 36H52M59 36H72',ink,2.5),
+    box(stone,24,43,52,16,8,2.5),circ(white,33,51,5,2.5),circ(white,67,51,5,2.5),
+    box(sky,43,48,14,6,2,0),path(plum,'M23 79L28 68H72L77 79Z',2.7),
+    dot(15,71),dot(85,71),dot(37,74),dot(63,74)))
+
+  obj('Radio',
+    box(stone,20,13,60,31,9),box(sky,27,20,46,24,3,2.5),box(lemon,71,24,14,9,3),
+    box(coral,7,30,86,57,9),flat(red,'M9 73Q13 79 20 79H80Q90 79 91 72V78Q91 85 84 85H16Q9 85 9 78Z'),
+    circ(cream,33,57,19),circ(stone,33,57,13,2.5),circ(ink,33,57,6,0),
+    box(cream,58,41,27,11,2,2.8),line('M68 42V51',red,2.5),circ(lemon,64,66,6,2.5),circ(pale,80,66,6,2.5),
+    gleam('M15 38L19 36H24',2.5))
+
+  obj('Television',
+    line('M34 8L49 27L68 10',ink,4.5),circ(lemon,34,8,3,2.7),circ(lemon,68,10,3,2.7),
+    path(stone,'M18 76L15 91H25L32 78M82 76L85 91H75L68 78'),
+    box(orange,6,24,88,58,10),flat(coral,'M8 68Q12 75 21 75H79Q89 75 92 68V72Q92 80 84 80H16Q8 80 8 72Z'),
+    box(sky,14,32,56,41,10),flat(blue,'M16 55Q27 72 52 68Q66 66 68 51V63Q68 71 60 71H24Q16 71 16 63Z'),
+    gleam('M24 46L30 40M26 55L41 40',3.6),circ(lemon,82,41,5,2.5),circ(cream,82,56,5,2.5),
+    line('M77 67H87M77 72H87',ink,2.5))
+
+  obj('Pocket console',twist(11,
+    path(lilac,'M21 13Q21 7 27 7H73Q79 7 79 13V75Q79 93 61 93H27Q21 93 21 87Z'),
+    flat(plum,'M23 79Q26 85 34 85H59Q73 85 77 72Q78 91 60 91H28Q23 91 23 86Z'),
+    box(stone,28,15,44,36,5,2.8),box(mint,35,21,30,24,2,2.5),
+    gleam('M41 29L44 26M43 36L53 26',2.5),path(ink,'M35 57H42V63H48V70H42V76H35V70H29V63H35Z',0),
+    circ(coral,67,61,5,2.5),circ(lemon,56,69,5,2.5),line('M44 82L48 81M54 82L58 81',ink,2.5)))
+
+  obj('Alarm clock',
+    twist(9,path(stone,'M27 73L20 88L28 91L38 79M73 73L80 88L72 91L62 79'),
+      line('M50 25V13M44 13H56M20 23L34 37M80 23L66 37',ink,4),
+      path(coral,'M9 34A18 18 0 0 1 37 12ZM91 34A18 18 0 0 0 63 12Z'),
+      gleam('M14 19L19 15',2.5),circ(coral,50,52,34),circ(cream,50,52,26,2.7),
+      line('M50 31V34M50 70V73M29 52H32M68 52H71',stone,3),
+      line('M38 43L50 52L62 38',ink,4),circ(lemon,50,52,4,2.5)))
+
+  obj('Floppy disk',twist(7,path(blue,'M14 19Q14 13 20 13H74L86 25V81Q86 87 80 87H20Q14 87 14 81Z'),
+    flat(azure,'M16 71L68 15H73L84 26V81Q84 85 80 85H20Q16 85 16 81Z'),
+    path(shade,'M29 13H71V37Q71 41 67 41H33Q29 41 29 37Z'),
+    box(ink,53,18,10,17,1,0),gleam('M36 21V32',3),path(cream,'M25 87V55Q25 50 30 50H70Q75 50 75 55V87Z'),
+    box(coral,27,75,46,10,0,0),line('M34 59H63M34 67H57',stone,2.6),dot(20,80),dot(80,80)))
+
+  obj('Vinyl record',
+    circ(stone,50,50,43),flat(ink,'M14 71Q31 61 45 50L20 22A41 41 0 0 1 86 29L55 50L80 78A41 41 0 0 1 14 71'),
+    line('M15 49A35 35 0 0 1 23 28M85 51A35 35 0 0 1 77 72M24 49Q24 41 29 35M76 51Q76 59 71 65',shade,2.5),
+    circ(pink,50,50,18),flat(coral,'M34 50H66A16 16 0 0 1 34 50'),circ(cream,50,50,5,2.5),line('M46 60H54',ink,2.5))
+
+  obj('Rocket',twist(39,path(coral,'M39 49Q16 56 21 85L40 74M61 49Q84 56 79 85L60 74'),
+    path(stone,'M37 70H63L60 83H40Z'),path(pale,'M50 4Q79 26 64 75H36Q21 26 50 4Z'),
+    flat(shade,'M56 13Q74 36 63 73H37Q55 66 58 42Q61 25 56 13'),
+    path(coral,'M34 27Q38 13 50 4Q62 13 66 27Q50 23 34 27Z'),
+    circ(stone,50,45,12,2.8),circ(sky,50,45,7,0),shine(47,43),line('M46 66H54',ink,3)))
+
+  obj('Planet',twist(-24,
+    oval(lemon,50,50,46.5,13),circ(lilac,50,50,33),flat(plum,'M72 28A31 31 0 1 1 19 56Q64 65 72 28'),
+    line('M29 35Q40 38 55 35M52 43Q65 43 74 39',pink,5),line('M36 69Q55 73 69 67',lilac,4),
+    path(lemon,'M5 47Q1 58 50 58Q99 58 95 47Q102 63 50 67Q-2 63 5 47Z'),
+    gleam('M33 30L39 27',3)))
+
+  obj('Flying saucer',
+    oval(stone,50,62,34,19),oval(lemon,50,67,22,9,2.8),
+    oval(lilac,50,54,45,15),path(sky,'M21 51Q24 19 50 19Q76 19 79 51Q51 61 21 51Z'),
+    flat(blue,'M25 50Q66 50 62 24Q74 30 77 50Q49 59 25 50Z'),gleam('M33 38Q36 31 43 29',4),
+    circ(coral,16,54,3.5,2.4),circ(lemon,31,60,3.4,2.4),circ(mint,50,62,3.4,2.4),
+    circ(lemon,69,60,3.4,2.4),circ(coral,84,54,3.5,2.4))
+
+  obj('Lightning bolt',
+    path(lemon,'M42 6H79L58 39H85L30 94L39 59H15Z'),
+    flat(gold,'M35 86L52 50H26L20 57H42ZM54 41H81L35 86L64 47H51Z'),
+    gleam('M34 37L46 14H56',4))
+
+  obj('Cactus',
+    path(green,'M37 76V59H30Q10 59 10 39V32C10 20 26 20 26 32V39Q26 44 31 44H37V21C37 3 63 3 63 21V50H69Q74 50 74 45V37C74 25 90 25 90 37V48Q90 65 71 65H63V76Z'),
+    flat(leaf,'M54 12Q61 14 61 23V52H69Q80 52 78 40Q88 62 61 60V74H45Q57 63 54 12'),
+    line('M45 23V60M18 33V40M82 38V43',leaf,3.5),gleam('M46 16L49 15',2.5),
+    path(coral,'M27 73H73L68 92H32Z'),box(orange,24,66,52,11,3),gleam('M31 71H43',2.6))
+
+  obj('Leaf',
+    path(green,'M18 74Q-6 24 84 9Q96 97 29 82L17 93L9 85Z'),
+    flat(leaf,'M23 77L83 13Q93 93 29 80L17 90L13 86Z'),
+    line('M20 82L70 29M42 58L42 35M43 58L65 57M56 44L57 31M56 44L69 43',ink,3.2),
+    gleam('M22 54Q22 47 30 40',4))
+
+  obj('Flower',
+    path(pink,'M35 24C35 -1 65 -1 65 24C87 11 103 39 80 50C103 61 87 89 65 76C65 101 35 101 35 76C13 89 -3 61 20 50C-3 39 13 11 35 24Z'),
+    flat(berry,'M12 59Q18 78 39 66Q39 90 57 85Q65 77 60 65Q89 76 88 57Q94 68 82 76Q75 80 63 73Q64 93 50 93Q36 93 37 73Q20 84 12 68Q10 64 12 59'),
+    circ(lemon,50,50,18),flat(gold,'M35 55Q55 60 62 39A16.2 16.2 0 0 1 35 55'),shine(45,45,4),
+    gleam('M43 19Q45 14 50 14M20 32Q22 29 26 29',3.5))
+
+  obj('Cloud',
+    path(pale,'M24 77C-1 77 -1 43 20 42C18 29 32 23 40 27C54 12 78 24 78 43C100 44 100 77 77 77Z'),
+    flat(sky,'M8 59C20 80 48 58 47 49Q56 63 76 55Q86 51 85 47C98 53 94 75 77 75H24Q10 75 8 59'),
+    line('M40 27Q46 29 48 35M78 43Q69 42 64 49M20 42Q28 42 32 47'),
+    gleam('M49 29Q58 25 65 31',4))
+
+  obj('Mountain',
+    path(blue,'M6 79L43 17Q50 7 57 17L94 79Q98 87 89 87H11Q2 87 6 79Z'),
+    flat(azure,'M50 39L92 80Q95 85 89 85H55L41 72L57 63Z'),
+    path(pale,'M23 51L43 17Q50 7 57 17L77 51L62 45L50 57L38 45Z'),
+    flat(shade,'M52 15L62 43L73 48L55 18Z'),line('M22 72L29 60',sky,4.5))
+
+  obj('Crystal',
+    path(sky,'M9 38L28 17H72L91 38L50 86Z'),
+    flat(blue,'M9 38H91L50 86Z'),flat(lilac,'M50 86L68 38H91Z'),flat(mint,'M31 38H68L50 86Z'),
+    flat(blue,'M28 17L32 38L50 17L68 38L72 17Z'),
+    line('M9 38H91M28 17L32 38L50 86L68 38L72 17M32 38L50 17L68 38',ink,3),
+    line('M9 38L28 17H72L91 38L50 86Z'),gleam('M19 33L24 27M40 45L44 55',3))
+
+  obj('Crescent moon',
+    path(lemon,'M60 8C39 38 64 69 92 56C82 105 11 101 9 51C8 24 35 3 60 8Z'),
+    flat(gold,'M13 61C32 86 74 83 90 59C77 100 24 97 13 61'),
+    circ(gold,28,50,7,0),circ(gold,39,32,4,0),circ(gold,45,65,5,0),
+    gleam('M20 36Q26 23 39 19',4.2))
+
+
+  obj('Baseball cap',twist(-9,
+    oval(blue,41,20,6,5,2.8),
+    path(azure,'M12 60Q9 21 41 21Q74 21 79 62Z'),
+    path(blue,'M41 21Q72 21 79 62H30Q25 35 41 21Z',2.7),
+    path(cream,'M53 31L56 38L64 39L58 44L60 52L53 48L46 52L48 44L42 39L50 38Z',2.5),
+    path(blue,'M12 60Q44 52 79 60L90 68Q97 75 83 77Q51 82 12 60Z'),
+    path(azure,'M12 60Q53 60 74 69Q83 73 89 75Q66 84 12 60Z',2.8),
+    gleam('M36 38Q38 32 42 29',3),dot(23,40,2.6)))
+
+  obj('Sneaker',twist(-8,
+    path(coral,'M11 60L16 32Q17 28 21 31Q33 41 39 33L45 22Q47 18 51 23L61 40Q68 52 83 54Q94 56 94 69L93 72H10Z'),
+    path(pale,'M39 33L45 22Q48 18 51 23L61 40Q68 51 83 54L73 67L57 61Z',2.7),
+    path(red,'M11 60L14 43Q32 47 31 65Z',2.7),
+    path(coral,'M37 34Q42 30 48 38L60 51Q64 57 58 62Q53 64 49 60L33 43Q30 38 37 34Z',2.8),
+    line('M40 44L48 37M47 51L55 44M54 58L61 52',white,3.8),
+    path(cream,'M12 60Q37 68 91 62Q96 67 93 76Q56 82 10 74Q5 69 12 60Z'),
+    line('M25 69L24 74M34 70L33 75M43 71L42 76',ink,2.5)))
+
+  obj('Beanie',twist(8,circ(lemon,50,16,12),
+    flat(gold,'M40 19Q53 22 57 9Q66 23 51 26Q43 26 40 19'),
+    path(mint,'M17 72Q12 25 50 25Q88 25 83 72Z'),
+    flat(teal,'M60 28Q83 34 81 70H51Q72 62 60 28'),
+    line('M35 65Q33 38 45 27M65 65Q67 38 55 27',ink,2.8),
+    box(mint,12,62,76,25,7),box(lemon,36,68,28,13,2,2.7),line('M44 74H56',ink,2.6),
+    line('M21 69V80M28 69V80M72 69V80M79 69V80',teal,3.2),gleam('M26 50L29 43',3)))
+
+  obj('Mitten',twist(16,
+    path(pink,'M29 77Q15 63 19 30Q20 9 41 9Q63 9 63 31V44L70 34Q75 28 81 32Q90 37 84 48L66 77Z'),
+    flat(berry,'M51 13Q62 17 61 42Q60 61 39 73H29L30 75H65L82 48Q85 43 84 39Q79 52 62 60Q69 20 51 13'),
+    box(coral,25,71,45,20,5),line('M35 78V85M43 78V85M51 78V85M59 78V85',red,3),
+    path(cream,'M27 41Q24 29 33 29Q38 29 41 34Q50 23 56 34Q60 41 41 55Z',2.7),
+    gleam('M28 25Q31 20 36 19')))
+
+  obj('Backpack',
+    box(stone,36,6,28,22,9),box(sky,43,12,14,12,4,2.5),
+    box(mint,8,52,84,33,7),box(blue,16,18,68,74,20),
+    flat(azure,'M60 20Q82 17 82 41V72Q82 90 63 90H33Q26 89 21 83Q74 84 72 53Q74 30 60 20'),
+    line('M25 46Q25 26 42 26H58Q75 26 75 46',ink,2.8),box(lemon,71,41,7,10,2,2.3),
+    path(orange,'M50 31L61 40L50 49L39 40Z',2.5),line('M47 39V41M53 39V41',ink,2.3),
+    box(mint,26,54,48,29,7),line('M28 64H72',ink,2.7),box(lemon,35,62,7,10,2,2.3),gleam('M50 77H65',2.8))
+
+  obj('Suitcase',twist(10,
+    box(stone,34,8,32,24,6),box(sky,41,14,18,17,2,2.5),
+    box(stone,15,77,16,13,4),box(stone,69,77,16,13,4),
+    box(gold,9,26,82,57,9),flat(orange,'M11 65Q16 74 29 74H71Q86 74 89 60V74Q89 81 82 81H18Q11 81 11 74Z'),
+    box(coral,22,26,10,57,1,3),box(coral,68,26,10,57,1,3),
+    box(cream,20,46,14,12,2,2.5),box(cream,66,46,14,12,2,2.5),
+    twist(-31,box(pale,38,43,24,19,2,2.5),flat(mint,'M39.5 55L46 48L51 54L55 52L60.5 56V60.5H39.5Z'),circ(coral,56,48,2.7,0)),
+    gleam('M39 33H55')))
+
+  obj('Basketball',twist(-22,
+    circ(orange,50,50,43),flat(coral,'M13 68Q38 84 66 62Q86 46 78 20A41 41 0 0 1 13 68'),
+    line('M7 50H93M50 7V93M22 18Q54 50 22 82M78 18Q46 50 78 82'),
+    gleam('M40 19L44 17M17 40Q18 35 22 31',3.7)))
+
+  obj('Football',twist(-33,
+    path('#c8784b','M7 50Q7 38 24 27Q50 10 76 27Q93 38 93 50Q93 62 76 73Q50 90 24 73Q7 62 7 50Z'),
+    flat('#9d4d3e','M10 56Q50 81 91 45Q94 69 56 79Q27 82 10 56'),
+    path(cream,'M21 29L29 24Q23 50 29 76L21 71Q15 50 21 29ZM79 29L71 24Q77 50 71 76L79 71Q85 50 79 29Z',2.5),
+    line('M8 50Q50 43 92 50',ink,3),
+    line('M34 46H66M38 40V53M46 40V53M54 40V53M62 40V53',white,3.4),gleam('M42 28L53 27',2.8)))
+
+  obj('Bowling ball',
+    circ(lilac,50,50,42),flat(plum,'M13 67Q28 81 54 70Q83 59 78 21A40 40 0 0 1 13 67'),
+    circ(stone,41,32,6.5),circ(stone,61,31,6.5),circ(stone,53,51,7),
+    gleam('M20 51Q20 41 27 33',4.6),shine(23,61,2.2))
+
+  obj('Surfboard',twist(36,
+    path(mint,'M50 4Q22 25 35 90Q38 96 50 96Q62 96 65 90Q78 25 50 4Z'),
+    flat(teal,'M52 9Q71 23 63 89Q60 94 52 94Z'),
+    path(lemon,'M31 44L64 24L68 41L32 63Z',2.7),path(coral,'M32 61L68 40V49L33 71Z',2.7),
+    line('M50 5V94',ink,2.3),gleam('M40 29L43 22M40 73L41 82',3)))
+
+  obj('House',
+    box(orange,65,16,13,27,1),box(coral,62,12,19,8,2,2.8),
+    path(lemon,'M15 47L50 18L85 47V89H15Z'),flat(gold,'M17 48L50 19L83 48V62L50 34L17 62Z'),
+    path(coral,'M6 46L47 11Q50 9 53 11L94 46L87 54L50 23L13 54Z'),
+    box(blue,26,56,23,33,2),dot(43,73,2.2),box(pale,55,54,21,21,2,3),
+    box(sky,57,56,17,17,0,0),line('M65.5 55V74M56 64.5H75',ink,2.6),circ(cream,50,41,6,2.7))
+
+  obj('Car',
+    path(coral,'M7 66V56Q7 48 14 46L20 44L29 29Q33 22 43 22H55Q61 22 67 29L79 44L87 47Q94 50 94 60V67Q94 74 86 74H14Q7 74 7 66Z'),
+    flat(red,'M9 61Q20 67 42 67H92V68Q92 72 85 72H15Q9 72 9 67Z'),
+    path(sky,'M28 45L34 34Q37 29 43 29H55Q60 29 63 34L71 45Z',2.8),line('M48 30V45M53 53H59',ink,2.7),
+    circ(stone,26,72,11),circ(stone,75,72,11),circ(pale,26,72,4,0),circ(pale,75,72,4,0),
+    path(lemon,'M83 52Q91 53 93 60H86Q81 60 83 52Z',2.4),gleam('M35 40L39 35',2.7))
+
+  obj('Sailboat',
+    line('M47 9V76',ink,4),path(coral,'M47 8L69 14L47 21Z'),
+    path(lemon,'M47 10L12 63H47Z'),path(pale,'M47 23L87 63H47Z'),
+    flat(gold,'M45 19L36 61H45Z'),flat(sky,'M49 27L62 61H49Z'),
+    path(blue,'M6 68H94L79 88Q76 92 71 92H29Q24 92 21 88Z'),
+    path(coral,'M6 68H94L87 77H13Z',2.8),line('M36 84H64',white,3))
+
+  obj('Train',
+    box(stone,34,7,32,19,6),path(stone,'M26 78L15 93H85L74 78Z'),
+    box(mint,16,15,68,67,15),flat(teal,'M18 61Q22 73 37 73H67Q75 73 82 62V68Q82 80 69 80H31Q18 80 18 68Z'),
+    box(stone,36,21,28,8,3,2.4),line('M43 25H57',lemon,2.4),
+    box(sky,23,35,54,22,5),line('M50 36V56',ink,3),
+    gleam('M30 45L34 41M32 51L42 41M57 45L61 41M59 51L69 41',2.7),
+    circ(lemon,31,68,5.5,2.7),circ(lemon,69,68,5.5,2.7),line('M44 67H56M44 72H56',ink,2.4),
+    line('M31 83L26 92M69 83L74 92',ink,3))
+
+  obj('Drum',twist(9,
+    path(coral,'M10 31H90V70C90 94 10 94 10 70Z'),
+    flat(red,'M60 46L88 41V70Q85 83 60 85Z'),
+    line('M11 42L21 74L34 51L50 79L66 51L79 74L89 42',cream,4.5),
+    path(lemon,'M10 62C10 84 90 84 90 62V70C90 94 10 94 10 70Z',2.8),
+    path(lemon,'M10 30H90V38C90 61 10 61 10 38Z',2.8),
+    oval(cream,50,30,40,16),oval(gold,50,30,31,10,0),oval(pale,50,32,30,9,0)))
+
+  obj('Paint palette',twist(-13,
+    path('#f8be78','M8 50C8 23 30 8 53 10C81 11 101 38 88 55C76 71 58 50 58 67C58 79 69 91 47 91C24 91 8 74 8 50Z'),
+    flat('#e48f58','M10 46Q15 80 51 81Q58 81 59 77Q65 91 43 89Q9 85 10 46'),
+    oval(cream,42,68,8,10,2.8),circ(coral,27,37,8,2.7),circ(lemon,47,25,8,2.7),circ(mint,69,31,8,2.7),
+    circ(blue,76,49,6,2.7),circ(lilac,22,57,6,2.7),shine(25,35,2),shine(45,23,2),shine(67,29,2)))
+
+  obj('Gift box',twist(-8,
+    path(lemon,'M50 35C-9 37 35 -20 50 28C65 -20 109 37 50 35Z'),
+    line('M32 22L46 32M68 22L54 32',gold,4),circ(gold,50,30,8,2.7),
+    box(coral,15,40,70,49,5),flat(red,'M17 43H83V84Q83 87 80 87H68V56H17Z'),
+    box(lemon,41,43,18,46,0,2.8),box(pink,10,33,80,17,4),box(lemon,39,33,22,17,1,2.8),
+    gleam('M18 41H29M23 62V73',3)))
+
+  obj('Rubber stamp',twist(13,
+    box(stone,17,71,66,18,4),box(coral,12,57,76,23,5),
+    flat(red,'M14 71Q17 74 23 74H77Q86 74 86 69V75Q86 78 83 78H17Q14 78 14 75Z'),
+    path(gold,'M27 57C37 52 42 43 34 33A19 17 0 1 1 66 33C58 43 63 52 73 57Z'),
+    flat(orange,'M60 13Q72 22 60 34Q53 45 67 55H44Q56 50 50 36Q65 27 60 13'),
+    gleam('M40 24Q41 19 47 18M22 65H35',3.3)))
+
+  obj('Light bulb',twist(14,
+    box(stone,41,76,18,17,7),box(shade,34,63,32,22,6),
+    path(lemon,'M34 68C34 57 19 54 19 36C19 -4 81 -4 81 36C81 54 66 57 66 68Z'),
+    flat(gold,'M67 13Q92 36 65 61L64 66H36Q69 57 67 13'),
+    line('M34 75H66M35 82H64M44 67L38 39L50 47L62 39L56 67',ink,3),
+    gleam('M29 33Q30 22 41 18',4.5)))
+
+  obj('Potion',twist(12,
+    box('#c77b4c',36,7,28,17,3),line('M43 13H46',cream,2.6),
+    path(pale,'M36 23H64V38C99 54 87 93 56 93H44C13 93 1 54 36 38Z'),
+    flat(sky,'M58 25H62V40Q84 51 82 67Q78 91 56 91H44Q23 91 18 68Q65 67 58 25'),
+    path(lilac,'M18 56Q34 46 50 56Q68 66 81 55Q91 87 56 93H44Q11 91 18 56Z',2.9),
+    flat(plum,'M23 77Q52 90 71 61L80 58Q86 89 56 91H44Q28 90 23 77'),
+    box(sky,31,18,38,10,3,2.8),circ(pink,54,73,5,2.4),circ(pink,42,62,3.5,2.4),
+    gleam('M31 52Q34 48 40 45M26 62L27 69',3.4)))
+  globalThis.objectArt=art
+})()
+
+
+</script>
+<script>
+/* Original vector silhouettes. The host supplies the 100-unit viewBox and ink. */
+(() => {
+  const ink='#182035', stone='#56648e', lilac='#9b88ef', plum='#7658c3',
+    blue='#46a2fa', azure='#2770d2', sky='#a3e5ff', pale='#edf6ff', shade='#becde4',
+    mint='#39d1b6', teal='#0c9d95', green='#8bd770', leaf='#3fa86c',
+    lemon='#ffd459', gold='#ffa839', orange='#ff8e44', coral='#ff6555', red='#d73d54',
+    pink='#fa86b1', berry='#d95291', white='#ffffff', cream='#fff4cd'
+  const art=[]
+  const obj=(name,...layers)=>art.push({name,body:layers.join('')})
+  const attr=(fill,w)=>' fill="'+fill+'"'+(w===0?' stroke="none"':w?' stroke-width="'+w+'"':'')
+  const path=(fill,d,w)=>'<path'+attr(fill,w)+' d="'+d+'"/>'
+  const flat=(fill,d)=>path(fill,d,0)
+  const line=(d,stroke=ink,w=3.5)=>'<path fill="none" stroke="'+stroke+'" stroke-width="'+w+'" d="'+d+'"/>'
+  const gleam=(d,w=3.2)=>line(d,white,w)
+  const circ=(fill,x,y,r,w)=>'<circle'+attr(fill,w)+' cx="'+x+'" cy="'+y+'" r="'+r+'"/>'
+  const oval=(fill,x,y,rx,ry,w)=>'<ellipse'+attr(fill,w)+' cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'"/>'
+  const box=(fill,x,y,b,h,r=0,w)=>'<rect'+attr(fill,w)+' x="'+x+'" y="'+y+'" width="'+b+'" height="'+h+'" rx="'+r+'"/>'
+  const twist=(a,...items)=>'<g transform="rotate('+a+' 50 50)">'+items.join('')+'</g>'
+  const dot=(x,y,r=2)=>circ(ink,x,y,r,0)
+  const shine=(x,y,r=2.5)=>circ(white,x,y,r,0)
+
+  const brown='#95533d', caramel='#d7803e', peach='#ffac80', lime='#d4eb71', vanilla='#ffe5a5'
+  const painted=(light,dark,d,s)=>flat(light,d)+flat(dark,s)+path('none',d)
+  const sprout=(d,v)=>path(green,d)+line(v,leaf,3.2)
+
+  obj('Apple',
+    line('M51 34Q48 16 38 11',ink,5.4),
+    sprout('M50 25Q49 6 77 6Q72 28 50 25Z','M56 20L67 13'),
+    painted(coral,red,'M50 31C79 14 99 40 83 73Q72 97 55 90Q50 88 45 90Q26 97 15 70C1 34 26 15 50 31Z',
+      'M16 70Q41 92 66 72Q81 58 77 28Q97 42 83 73Q72 97 55 90Q50 88 45 90Q26 97 16 70'),
+    gleam('M22 48Q23 39 33 37',4.4),shine(22,57,2.1))
+
+  obj('Watermelon',twist(-13,
+    painted(green,leaf,'M5 62L47 16Q50 13 53 16L95 62C78 96 22 96 5 62Z',
+      'M8 64Q56 99 92 58L95 62C78 96 22 96 8 64Z'),
+    path(cream,'M12 54L47 16Q50 13 53 16L88 54Q52 94 12 54Z',2.6),
+    path(coral,'M17 49L47 16Q50 13 53 16L83 49Q52 83 17 49Z',3),
+    flat(red,'M28 55Q54 64 76 44L81 49Q57 75 28 55'),
+    line('M34 48L36 45M50 55V51M65 48L63 45M50 37V34',ink,4),
+    gleam('M34 41L42 32',3.4)))
+
+  obj('Banana',twist(4,
+    painted(lemon,gold,'M55 12L66 7L72 25C92 38 94 67 71 82Q47 98 14 84L7 76L11 69C40 73 67 51 60 31Z',
+      'M83 39Q83 84 24 83L9 75L7 76L14 84Q47 98 71 82Q93 66 83 39Z'),
+    path(brown,'M55 12L66 7L69 15L58 20Z',2.7),path(brown,'M11 69L17 71L14 84L7 76Z',2.7),
+    line('M28 76Q69 72 73 38',caramel,3.4),gleam('M63 52L66 44',3.7)))
+
+  obj('Pineapple',twist(10,
+    path(green,'M40 40Q32 25 23 19Q33 17 42 24L39 8Q50 13 53 24Q57 11 68 6L63 25Q71 18 81 18L60 41Z'),
+    flat(leaf,'M38 33L30 23L46 30L45 20L52 30L61 19L58 32L71 25L59 40L42 40Z'),
+    painted(lemon,gold,'M20 59Q22 32 50 32Q78 32 80 59L81 66Q81 94 50 94Q19 94 19 66Z',
+      'M22 76Q66 94 68 38Q81 45 81 66Q81 94 50 94Q29 94 22 76Z'),
+    line('M26 55L57 86M39 40L74 75M64 39L74 49M27 74L61 40M43 86L74 55M26 49L36 39',caramel,2.8),
+    gleam('M32 56L37 51',3.2)))
+
+  obj('Orange slice',twist(-10,
+    circ(orange,50,50,43),circ(cream,50,50,36,2.6),
+    ...Array.from({length:8},(_,k)=>twist(k*45,
+      flat(k%2 ? gold : orange,'M48 43L39 23Q38 20 42 19Q50 17 58 19Q62 20 61 23L52 43Q50 47 48 43Z'))),
+    gleam('M27 36Q30 31 34 29M45 23Q48 22 51 22',3)))
+
+  obj('Pear',twist(13,
+    line('M51 30Q48 18 59 7',ink,5.2),
+    sprout('M50 23Q44 6 22 10Q28 31 50 23Z','M33 16L43 21'),
+    painted(lime,green,'M33 40Q35 24 50 24Q65 24 67 40C69 51 84 55 84 71C84 102 16 102 16 71C16 54 32 51 33 40Z',
+      'M23 85Q60 89 65 37C66 48 84 56 84 71Q84 92 50 94Q34 94 23 85Z'),
+    gleam('M29 65L35 59M41 42L42 38',4),dot(64,75,1.6),dot(58,80,1.6),dot(66,66,1.6)))
+
+  obj('Strawberry',twist(14,
+    painted(coral,red,'M49 22C88 15 98 44 76 70Q60 92 49 92Q37 92 21 69C1 40 14 16 49 22Z',
+      'M26 75Q74 71 76 29Q97 47 76 70Q60 92 49 92Q40 92 26 75Z'),
+    path(green,'M50 21Q50 11 57 6L64 10L57 21Q73 14 81 22L66 28L72 39Q61 38 54 33L47 43L42 32L25 38L32 27L19 22Q27 13 43 20Z',3.2),
+    line('M30 48L31 51M45 54L46 57M62 48L61 51M75 45L74 48M41 68L42 71M58 66L57 69M50 79V80',cream,3.4),
+    gleam('M21 44L22 38',3.5)))
+
+  obj('Peach',
+    line('M50 35Q48 19 56 10',ink,5),
+    sprout('M49 26Q30 32 22 9Q45 6 49 26Z','M33 15L43 22'),
+    painted(peach,coral,'M49 31C78 14 101 46 82 71Q70 88 50 93Q27 88 16 71C-3 41 27 13 49 31Z',
+      'M15 67Q38 82 59 71Q81 58 76 30Q99 46 82 71Q70 88 50 93Q26 87 15 67Z'),
+    line('M49 31Q70 46 53 72',red,3.5),gleam('M20 48Q22 40 31 38',4),shine(20,56,2))
+
+  const grape=(x,y,hue=lilac)=>circ(hue,x,y,14,3.2)+shine(x-4,y-5,3.3)
+  obj('Grapes',twist(-11,
+    line('M49 32Q45 15 55 7',ink,5),sprout('M50 27Q55 6 80 15Q70 34 50 27Z','M58 24L69 18'),
+    circ(plum,50,79,14,3.2),grape(38,61),grape(63,61,plum),grape(25,40),grape(75,40),
+    grape(50,35),grape(50,56)))
+
+  obj('Avocado',twist(20,
+    path(leaf,'M23 31C32 -2 68 -2 77 31Q80 42 84 53C104 109 -5 109 16 53Q20 42 23 31Z'),
+    path(lime,'M29 36C36 7 64 7 71 36L78 56C95 97 5 97 22 56Z',2.3),
+    circ(brown,50,60,19,3),circ(caramel,46,56,12,0),
+    gleam('M40 54Q42 50 46 49M37 35L40 29',3.6)))
+
+  obj('Cherry',
+    line('M48 50Q40 23 64 6',ink,5.3),
+    sprout('M53 17Q70 5 89 24Q66 35 53 17Z','M62 18L78 23'),
+    painted(coral,red,'M47 43C70 29 92 48 80 73C70 97 37 101 20 78C5 57 19 31 47 43Z',
+      'M18 74Q62 91 68 40Q93 50 80 73Q70 94 46 93Q27 90 18 74Z'),
+    line('M38 45Q47 49 56 44',ink,3),gleam('M25 62Q25 55 31 53',4),shine(26,70,2))
+
+  obj('Lemon',twist(-30,
+    painted(lemon,gold,'M14 39C26 7 77 10 86 40Q96 40 96 49Q96 58 86 60C74 93 27 93 14 61Q4 60 4 50Q4 41 14 39Z',
+      'M16 63Q69 73 80 30L86 40Q96 40 96 49Q96 58 86 60C74 93 27 93 16 63Z'),
+    gleam('M25 42Q30 30 44 28',4.4),shine(52,28,2),dot(64,61,1.5),dot(71,51,1.6),dot(68,56,1.4)))
+
+  obj('Carrot',twist(31,
+    path(green,'M38 39L21 20Q18 13 26 10Q31 8 35 12L43 24L41 12Q41 4 49 4Q57 4 57 12L56 24L65 11Q70 6 76 11Q82 15 78 21L62 40Z'),
+    line('M43 24L46 31M56 24L54 31',leaf,3.2),
+    painted(orange,coral,'M22 47Q17 29 50 29Q83 29 78 47L56 91Q50 100 44 91Z',
+      'M37 76Q57 68 65 31Q82 36 78 47L56 91Q50 100 44 91Z'),
+    line('M24 49L36 48M71 60L60 59M37 76L45 74',ink,3),gleam('M32 40L38 38',3.5)))
+
+  obj('Eggplant',twist(8,
+    painted(lilac,plum,'M50 30C66 12 89 23 85 47Q76 92 34 93C3 93 2 56 28 48Q43 44 50 30Z',
+      'M14 77Q63 84 79 28Q99 53 61 85C40 98 20 94 14 77Z'),
+    path(green,'M65 22L73 8Q78 4 85 9L76 23Q89 28 90 46L74 39L64 51L59 36L42 34Q50 23 65 22Z'),
+    gleam('M23 66Q26 58 34 57',4.5),shine(42,54,2.4)))
+
+  obj('Mushroom',twist(-12,
+    painted(cream,vanilla,'M34 51L24 77Q20 93 50 93Q80 93 76 77L66 51Z',
+      'M25 84Q56 90 60 58L67 53L76 77Q80 93 50 93Q29 93 25 84Z'),
+    painted(coral,red,'M7 45Q13 7 50 7Q87 7 93 45Q96 61 78 61H22Q4 61 7 45Z',
+      'M15 57Q75 58 75 15Q90 24 93 45Q96 61 78 61H22Z'),
+    circ(cream,26,41,8,2.6),circ(cream,48,24,10,2.6),circ(cream,72,40,9,2.6),
+    gleam('M35 75L37 69',3.2)))
+
+  obj('Broccoli',twist(12,
+    painted(lime,green,'M24 37H76L58 73L65 89Q49 96 35 90L40 73Z',
+      'M37 90L47 82L54 60L64 46L76 37L58 73L65 89Q49 96 37 90Z'),
+    path(green,'M23 26C22 8 46 2 58 15C66 8 85 15 83 31C102 41 90 67 73 61C66 75 46 69 46 59C37 65 29 61 25 56C4 60 -1 28 23 26Z'),
+    flat(leaf,'M11 48Q30 55 34 41Q45 55 58 45Q70 53 77 43L82 32Q100 41 89 55Q82 63 72 59Q62 74 47 57Q34 63 26 54Q15 56 11 48Z'),
+    line('M23 26Q32 26 35 34M58 15Q65 20 64 27M50 38Q57 30 65 36M73 61L70 56M25 56L29 52',ink,3),
+    gleam('M33 20Q36 16 41 16M17 39L19 36',3)))
+
+  obj('Corn',twist(26,
+    box(lemon,26,5,48,76,21),
+    flat(gold,'M61 10Q75 22 72 42L70 65L53 76Q64 41 61 10Z'),
+    line('M42 14L42 58M58 14V58M34 23H65M33 37H67M33 51H67',caramel,2.7),
+    gleam('M33 32V28M49 18L52 18',3),
+    path(leaf,'M44 88Q9 82 15 35Q55 56 55 85Z'),
+    path(green,'M41 93V83Q40 59 85 37Q89 77 58 85L58 93Z'),
+    line('M52 79L69 60',leaf,3.3)))
+
+  obj('Pumpkin',
+    path(leaf,'M41 29Q34 15 48 7L57 12Q47 18 57 29Z'),
+    oval(orange,31,55,26,31),oval(orange,69,55,26,31),
+    oval(gold,39,55,22,34),oval(gold,61,55,22,34),
+    oval(orange,50,55,17,36),
+    flat(coral,'M37 72Q54 85 63 43Q69 87 50 89Q41 88 37 72Z'),
+    gleam('M42 45Q43 35 48 31M24 43L27 37',3.8),shine(42,53,2))
+
+  obj('Pizza slice',twist(8,
+    painted(lemon,gold,'M10 27Q49 4 90 27L55 90Q50 98 45 90Z',
+      'M43 86Q56 69 58 50L68 19L90 27L55 90Q50 98 45 90Z'),
+    path(caramel,'M11 19Q48 -4 89 19C97 24 90 39 82 33Q50 16 18 33C9 39 3 24 11 19Z'),
+    line('M16 23Q29 16 40 16',vanilla,3.7),
+    circ(coral,34,43,8,2.8),circ(coral,62,38,8,2.8),circ(coral,50,65,8,2.8),
+    line('M48 35L50 32M57 52L61 54M48 81L51 80',leaf,3.5)))
+
+  obj('Cheeseburger',
+    path(gold,'M10 66H90Q93 87 75 87H25Q7 87 10 66Z'),
+    flat(caramel,'M13 75Q23 81 47 81Q80 81 88 74Q86 85 75 85H25Q15 85 13 75Z'),
+    box(brown,6,53,88,18,9),
+    path(lemon,'M10 48H89L76 60L63 57L49 68L36 57L20 60Z',3),
+    box(coral,9,43,82,12,5,3),
+    path(green,'M11 34H89L94 42Q97 52 84 49L70 45Q62 53 53 50L44 47Q33 54 26 49L19 45Q4 53 6 42Z',3),
+    painted(gold,caramel,'M8 39Q11 13 50 13Q89 13 92 39Z','M16 39Q71 36 73 16Q88 20 92 39Z'),
+    line('M29 26L32 24M46 30L50 28M57 20L60 21M69 29L72 31',cream,3.5))
+
+  obj('Taco',twist(-6,
+    path(gold,'M6 68Q6 25 47 25Q86 25 91 70Z'),
+    path(green,'M8 67Q-1 55 11 48Q8 35 23 34Q23 19 39 24Q49 9 61 24Q78 17 79 35Q92 35 89 50L93 66Z'),
+    circ(coral,30,38,9,2.8),circ(coral,67,32,9,2.8),
+    path(brown,'M12 66Q7 49 24 47Q27 35 39 37Q51 25 63 38Q81 36 86 59Z',2.8),
+    line('M15 49L25 54M38 31L45 35M49 26L54 30',lemon,3.8),
+    painted(lemon,gold,'M12 70Q13 34 53 34Q92 34 95 70Q95 78 88 78H19Q12 78 12 70Z',
+      'M17 77Q73 76 78 42Q92 50 95 70Q95 78 88 78Z'),
+    line('M29 59Q33 50 43 48',cream,4),dot(64,55,1.7),dot(77,65,1.7),dot(59,68,1.7)))
+
+  obj('Fried egg',twist(-17,
+    painted(white,shade,'M19 25C31 5 53 7 62 20C69 28 88 22 93 46C99 65 83 71 75 72C60 76 54 100 32 89C16 80 24 66 11 58C0 48 9 36 19 25Z',
+      'M23 70Q39 92 60 72C72 58 87 69 93 45Q101 67 75 72C60 76 54 100 32 89Q23 83 23 70Z'),
+    circ(lemon,49,49,21),
+    flat(gold,'M32 57Q57 64 65 39Q73 57 58 66Q42 75 32 57Z'),
+    gleam('M37 46Q38 40 45 38',3.8),shine(52,38,2)))
+
+  obj('Buttered toast',twist(8,
+    path(caramel,'M16 45C-3 44 2 13 37 12H63C98 13 103 44 84 45V81Q84 90 75 90H25Q16 90 16 81Z'),
+    path(vanilla,'M24 38C6 38 11 20 37 20H63C89 20 94 38 76 38V78Q76 82 72 82H28Q24 82 24 78Z',2.8),
+    flat(gold,'M34 46Q38 31 58 38Q76 37 67 56Q74 69 55 66Q34 74 36 60Q25 53 34 46Z'),
+    twist(-28,box(lemon,37,40,26,21,4,2.7),line('M43 45H54',cream,3)),
+    dot(33,70,1.5),dot(42,74,1.3),dot(62,27,1.6)))
+
+  obj('Cheese wedge',twist(-8,
+    path(lemon,'M7 45L67 15Q86 21 92 43V77L7 85Z'),
+    path(gold,'M7 45L92 43V77L7 85Z'),
+    oval(caramel,61,31,10,5,2.6),oval(caramel,26,64,8,8,2.6),
+    circ(caramel,71,61,11,2.6),circ(caramel,48,69,5,2.4),dot(44,54,2),
+    gleam('M30 39L41 34',3)))
+
+
+  obj('Cake slice',
+    path(vanilla,'M8 46L69 26Q86 30 92 46V86L8 89Z'),
+    path(pink,'M8 68L92 65V75L8 78Z',2.7),
+    path(cream,'M8 46L69 26Q86 30 92 46L8 50Z'),
+    path(pink,'M8 49L92 46V55Q85 63 78 55Q71 63 64 56Q57 64 50 57Q42 65 35 58Q28 66 21 59Q14 67 8 59Z',2.8),
+    line('M61 28Q60 14 72 9',ink,3.6),circ(coral,59,30,12,3.2),
+    shine(55,27,2.8),gleam('M28 44L41 40',3.1))
+
+  const ring='M50 7A43 43 0 1 1 50 93A43 43 0 1 1 50 7ZM50 36A14 14 0 1 0 50 64A14 14 0 1 0 50 36Z'
+  obj('Donut',
+    path(gold,ring),
+    flat(caramel,'M11 67Q53 107 91 50Q92 79 64 89Q29 99 11 67Z'),
+    path(pink,'M50 7Q84 7 92 40Q94 51 85 50Q78 48 80 59Q81 74 70 71Q61 66 59 76Q54 89 44 78Q40 68 31 73Q18 77 20 64Q22 55 13 54Q5 53 8 40Q17 7 50 7ZM50 36A14 14 0 1 0 50 64A14 14 0 1 0 50 36Z',3),
+    line('M19 41L24 40M54 22L59 19M68 61L73 60M31 60L34 64',cream,3.7),
+    line('M32 25L36 30M73 39L77 42M48 71L52 73',teal,3.7),
+    line('M25 49L29 51M65 27L69 30M42 19L44 16',ink,3.1))
+
+  obj('Cupcake',
+    path(lilac,'M19 52H81L74 85Q72 94 50 94Q28 94 26 85Z'),
+    flat(plum,'M23 59L78 59L75 72Q47 63 26 73Z'),
+    line('M36 69L38 84M50 69V86M64 69L62 84',ink,3),
+    painted(pink,berry,'M21 42Q14 26 35 24Q38 10 52 12Q77 17 72 28Q85 30 80 43Q94 56 78 60L22 60Q6 55 21 42Z',
+      'M20 59Q68 57 70 20Q75 25 72 28Q84 30 80 43Q94 56 78 60Z'),
+    line('M21 42Q40 47 68 39M35 24Q50 30 61 24',ink,3),
+    circ(coral,50,15,10,3.1),shine(46,13,2.2),
+    line('M26 35L30 33M42 35L48 36M32 52L37 51M56 50L60 52',cream,3.4))
+
+  obj('Chocolate chip cookie',twist(6,
+    painted(gold,caramel,'M78 18Q74 30 89 34Q84 49 94 53Q91 89 58 93Q19 98 8 62Q-1 25 35 10Q49 4 62 9Q65 22 78 18Z',
+      'M13 73Q60 96 82 31L89 34Q84 49 94 53Q91 89 58 93Q29 97 13 73Z'),
+    path(brown,'M32 25L42 22L47 30L37 37Z M57 38L67 35L72 45L60 49Z M25 55L35 52L39 62L30 67Z M53 67L64 62L69 72L56 79Z',2.8),
+    dot(47,50),dot(79,57),dot(44,79),dot(55,25),dot(21,41),
+    line('M38 44L41 45M41 69L44 67M20 48L22 48',vanilla,3.5)))
+
+  obj('Popsicle',twist(17,
+    box(vanilla,42,59,16,37,7),
+    path(coral,'M20 34Q20 6 50 6Q80 6 80 34V68Q80 75 73 75H27Q20 75 20 68Z'),
+    path(lemon,'M20 38H80V68Q80 75 73 75H27Q20 75 20 68Z',3),
+    path(mint,'M20 55H80V68Q80 75 73 75H27Q20 75 20 68Z',3),
+    flat('#18203528','M59 9Q76 35 57 73H73Q78 73 78 68V34Q78 14 59 9Z'),
+    gleam('M31 29Q32 21 40 18',4.5),line('M31 45V49',cream,4)))
+
+  obj('Ice cream',twist(-12,
+    path(gold,'M27 49H73L54 91Q50 98 46 91Z'),
+    line('M36 59L54 83M48 58L60 72M52 59L39 72M64 59L47 82',caramel,2.7),
+    path(pink,'M20 37C20 -4 80 -4 80 37Q93 44 86 54Q80 61 72 56Q61 66 52 58Q42 66 32 56Q19 62 14 53Q9 44 20 37Z'),
+    flat(berry,'M19 54Q68 50 69 15Q79 21 78 38Q92 47 83 54Q78 58 71 53Q60 62 52 55Q41 64 32 53Q24 59 19 54Z'),
+    line('M20 37L26 36M80 37L75 36',ink,3),
+    gleam('M31 29Q34 21 41 20',4),shine(31,36,2.1),
+    line('M52 19L55 22M38 45L42 41M60 37L65 39',cream,3.5)))
+
+  obj('Bubble tea',twist(9,
+    path(mint,'M46 25L53 5L65 8L58 25Z'),
+    path(cream,'M15 31H85L78 84Q77 94 50 94Q23 94 22 84Z'),
+    flat(peach,'M19 47Q32 43 47 48Q64 53 81 45L76 84Q75 92 50 92Q25 92 24 84Z'),
+    flat(caramel,'M25 85Q72 83 68 44L81 41L76 84Q75 92 50 92Q25 92 25 85Z'),
+    box(lilac,11,21,78,15,5),line('M18 27H32',white,3.4),
+    dot(35,79,5.5),dot(51,82,5.5),dot(66,78,5.5),dot(43,68,5.5),dot(58,65,5.5),dot(68,53,4),
+    gleam('M27 44L29 60',3.8)))
+
+  obj('Croissant',twist(-11,
+    path(gold,'M11 45Q0 76 27 86Q32 87 30 80Q26 70 34 60ZM89 45Q100 76 73 86Q68 87 70 80Q74 70 66 60Z'),
+    path(orange,'M31 22Q7 24 7 51L32 67L47 47L66 64L93 51Q93 27 69 22Z'),
+    path(gold,'M31 22Q18 25 12 39L34 62L51 44L65 62L88 39Q78 21 68 21Z'),
+    painted(gold,caramel,'M26 24Q29 12 50 12Q71 12 74 24L61 56Q50 52 39 56Z',
+      'M35 47Q58 43 64 15L74 24L61 56Q50 52 39 56Z'),
+    gleam('M37 24Q42 20 48 20M21 38L25 34M79 38L75 34',3.7)))
+
+  obj('Rice ball',twist(4,
+    painted(white,shade,'M32 20Q50 -3 68 20Q83 39 93 63Q101 87 74 89H26Q-1 87 7 63Q17 39 32 20Z',
+      'M10 81Q76 80 74 28Q87 48 93 63Q101 87 74 89H26Q17 88 10 81Z'),
+    box(ink,33,56,34,33,3),flat(stone,'M35 58H64L35 83Z'),
+    line('M28 47L31 44M47 25L51 25M56 42L60 45M73 52L77 55M20 63L22 59',shade,3.4)))
+
+  obj('Hot dog',twist(-31,
+    path(gold,'M16 56Q-1 22 29 22H71Q101 22 84 56Z'),
+    flat(vanilla,'M17 40Q17 24 31 24H69Q84 24 85 40Z'),
+    box(coral,4,36,92,30,15),
+    line('M15 52L22 45L35 56L49 45L62 56L76 45L85 52',lemon,4.6),
+    painted(gold,caramel,'M13 62Q16 56 25 59Q53 65 76 59Q90 56 89 69Q85 81 69 81H31Q13 81 13 62Z',
+      'M23 79Q71 77 81 58Q95 60 85 75Q76 82 69 81L31 81Z'),
+    line('M23 67L37 70',cream,3.6)))
+
+  obj('Chocolate bar',twist(8,
+    box(brown,18,8,64,80,4),box(caramel,24,14,23,20,2,2.8),box(caramel,53,14,23,20,2,2.8),
+    box(caramel,24,39,23,21,2,2.8),box(caramel,53,39,23,21,2,2.8),
+    line('M30 25V20H39M59 25V20H68',vanilla,2.7),
+    path(pale,'M14 37L30 45L40 39L60 48L74 40L86 43L83 60H17Z'),
+    path(coral,'M16 46L32 53L42 48L60 56L72 49L84 52V92H16Z'),
+    flat(red,'M34 90L82 57V90Z'),line('M17 84H82',ink,2.7),
+    path(lemon,'M50 56L54 63L62 64L56 70L58 78L50 74L42 78L44 70L38 64L46 63Z',2.5)))
+
+  obj('Macaron',twist(-17,
+    path(pink,'M9 52H91Q92 79 50 79Q8 79 9 52Z'),
+    flat(berry,'M16 64Q57 78 82 59L89 57Q81 79 48 77Q25 77 16 64Z'),
+    box(cream,8,42,84,19,9),
+    path(pink,'M6 44Q11 20 50 20Q89 20 94 44L90 50H10Z'),
+    flat(berry,'M67 24Q87 28 92 44L89 48H17Q69 44 67 24Z'),
+    gleam('M22 37Q28 32 36 31',3.5),shine(44,30,2.2),
+    line('M14 43H16M26 44H29M49 44H51M73 43H76M84 43H86',berry,3.5)))
+
+  globalThis.foodArt = art
+})()
+
+
+</script>
+<script>
+/* Original animal silhouettes. The host supplies the 100-unit viewBox and ink. */
+(() => {
+  const ink='#182035', stone='#56648e', lilac='#9b88ef', plum='#7658c3',
+    blue='#46a2fa', azure='#2770d2', sky='#a3e5ff', pale='#edf6ff', shade='#becde4',
+    mint='#39d1b6', teal='#0c9d95', green='#8bd770', leaf='#3fa86c',
+    lemon='#ffd459', gold='#ffa839', orange='#ff8e44', coral='#ff6555', red='#d73d54',
+    pink='#fa86b1', berry='#d95291', white='#ffffff', cream='#fff4cd',
+    tan='#d98d50', umber='#9e5945', apricot='#ffca87', blush='#ffadad'
+  const art=[]
+  const obj=(name,...layers)=>art.push({name,body:layers.join('')})
+  const attr=(fill,w)=>' fill="'+fill+'"'+(w===0?' stroke="none"':w?' stroke-width="'+w+'"':'')
+  const path=(fill,d,w)=>'<path'+attr(fill,w)+' d="'+d+'"/>'
+  const flat=(fill,d)=>path(fill,d,0)
+  const line=(d,stroke=ink,w=3.5)=>'<path fill="none" stroke="'+stroke+'" stroke-width="'+w+'" d="'+d+'"/>'
+  const gleam=(d,w=3.2)=>line(d,white,w)
+  const circ=(fill,x,y,r,w)=>'<circle'+attr(fill,w)+' cx="'+x+'" cy="'+y+'" r="'+r+'"/>'
+  const oval=(fill,x,y,rx,ry,w)=>'<ellipse'+attr(fill,w)+' cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'"/>'
+  const twist=(a,...items)=>'<g transform="rotate('+a+' 50 50)">'+items.join('')+'</g>'
+  const dot=(x,y,r=2)=>circ(ink,x,y,r,0)
+  const shine=(x,y,r=2.5)=>circ(white,x,y,r,0)
+  const pair=(...items)=>items.join('')+'<g transform="translate(100 0) scale(-1 1)">'+items.join('')+'</g>'
+  const inset=(...items)=>'<g transform="translate(3 3) scale(0.94)">'+items.join('')+'</g>'
+  const eye=(x,y,r=4)=>dot(x,y,r)+shine(x-0.32*r,y-0.34*r,0.3*r)
+  const nose=(x,y,r=1)=>'<g transform="translate('+x+' '+y+') scale('+r+')">'+
+    flat(ink,'M-7 -2Q-7 -5 0 -5T7 -2Q7 1 2 5Q0 7 -2 5Q-7 1 -7 -2')+shine(-2,-2,1.4)+'</g>'
+  const cheeks=(x,y)=>pair(oval(blush,x,y,4.6,2.8,0))
+
+  obj('Cat',
+    path(lemon,'M11 41L12 15Q12 8 18 11L37 25Q50 22 63 25L82 11Q88 8 88 15L89 41C104 77 76 89 50 89S-4 77 11 41Z'),
+    flat(gold,'M10 60C18 85 79 83 91 52Q95 86 50 87Q15 86 10 60'),
+    pair(flat(coral,'M18 35L19 20L30 29Z'),flat(orange,'M35 28L42 27L41 38Q40 41 38 38Z')),
+    flat(orange,'M46 26H54L52 40Q50 44 48 40Z'),oval(cream,50,66,20,12,0),
+    pair(eye(33,52),line('M22 59L5 56M22 65L6 69',ink,3),line('M50 65Q45 73 39 67',ink,2.8)),
+    nose(50,61,0.8),gleam('M20 45L24 40'))
+
+  obj('Dog',twist(7,
+    path(cream,'M15 56Q12 15 50 15T85 56Q90 87 50 87T15 56'),
+    flat(apricot,'M17 62Q25 81 50 79Q77 81 83 60Q84 86 50 85Q18 85 17 62'),
+    oval(tan,34,44,15,18,0),
+    pair(path(tan,'M33 19C26 33 25 64 13 60C-3 55 6 19 20 15Q30 11 33 19Z'),
+      flat(umber,'M7 42Q12 59 20 46Q14 70 7 42'),eye(34,47,4.2)),
+    gleam('M13 30Q15 23 21 21'),
+    path(pink,'M43 67V75A7 7 0 0 0 57 75V67Z',2.8),line('M50 69V74',berry,2.5),
+    pair(line('M50 62Q47 72 37 66',ink,3)),nose(50,57,1.15)))
+
+  obj('Bear',
+    pair(circ(tan,22,27,16),circ(umber,22,27,8,0)),gleam('M12 25Q13 20 18 18'),
+    path(tan,'M12 56Q15 19 50 19Q85 19 88 56Q92 89 50 89T12 56'),
+    flat(umber,'M14 59Q23 81 50 80Q80 80 86 59Q87 87 50 87Q14 87 14 59'),
+    oval(cream,50,64,19,15,0),pair(eye(31,48)),nose(50,58,1.15),
+    line('M50 62V70M44 68Q50 72 56 68',ink,2.8),gleam('M31 32L37 29'))
+
+  obj('Fox',
+    pair(path(orange,'M16 49L12 13Q11 6 17 10L42 31Z'),flat(ink,'M19 19L22 42L35 34Z')),
+    path(orange,'M5 62L14 52L8 51C15 45 24 24 50 24S85 45 92 51L86 52L95 62Q76 72 56 89Q50 94 44 89Q24 72 5 62Z'),
+    flat(coral,'M15 49Q50 53 50 83Q53 48 86 50Q74 68 50 84Q25 73 15 49'),
+    pair(flat(cream,'M8 61Q28 47 50 76V89Q47 90 42 85Q25 70 8 61'),eye(34,51,3.7)),
+    nose(50,76,1.1),gleam('M28 38Q34 32 42 31'))
+
+  obj('Panda',twist(-7,
+    pair(circ(ink,23,27,16),circ(stone,23,27,8,0)),
+    path(pale,'M10 56C10 33 27 18 50 18S90 33 90 56Q90 88 50 88T10 56'),
+    flat(shade,'M12 56Q22 81 50 79Q80 79 88 55Q88 86 50 86Q12 86 12 56'),
+    pair(flat(ink,'M23 44C31 33 46 37 43 48S33 65 24 60Q16 55 23 44'),
+      shine(33,48,2.5)),cheeks(28,67),nose(50,59,0.9),
+    line('M44 69Q50 74 56 69',ink,3),gleam('M33 29Q40 25 49 25',4)))
+
+  obj('Rabbit',
+    path(pale,'M23 44C9 8 29 -16 42 30L44 38Q50 37 56 38L58 30C71 -16 91 8 77 44Q90 54 86 74C80 101 20 101 14 74Q10 54 23 44Z'),
+    pair(flat(pink,'M29 40Q22 13 29 14Q33 14 38 38Z'),eye(34,62,3.8)),
+    flat(shade,'M16 70Q22 85 50 85T84 70C82 98 18 98 16 70'),
+    cheeks(26,71),pair(line('M50 70Q46 77 41 73',ink,2.7)),nose(50,68,0.67),
+    gleam('M24 55Q27 50 34 48',4))
+
+  obj('Koala',
+    pair(circ(shade,23,40,18.5),circ(pale,23,40,11,0)),
+    path(lilac,'M16 57Q18 17 50 17Q82 17 84 57Q88 85 50 85T16 57'),
+    flat(plum,'M18 60Q27 79 50 77Q76 78 82 57Q82 83 50 83Q19 83 18 60'),
+    pair(eye(32,50,3.6)),cheeks(28,59),oval(ink,50,55,9,13,0),gleam('M46 53L47 49',2.5),
+    gleam('M31 32Q36 27 43 26'))
+
+  obj('Pig',twist(5,
+    pair(path(pink,'M41 27Q30 10 8 15Q8 36 20 45Z'),flat(berry,'M16 21Q17 31 22 35L31 26Z')),
+    path(pink,'M10 56Q13 19 50 19Q87 19 90 56Q92 86 50 86Q8 86 10 56'),
+    flat(berry,'M12 59Q21 79 50 78Q81 79 88 56Q88 84 50 84Q13 84 12 59'),
+    pair(eye(32,46,3.9)),oval(blush,50,63,20,14,3),
+    pair(oval(ink,42,63,3.2,5,0)),gleam('M25 36Q31 29 39 28',4)))
+
+  obj('Lion',inset(
+    path(orange,'M33 13Q50 -4 67 13Q88 9 88 32Q104 47 89 65Q92 86 70 87Q52 105 34 88Q10 91 12 69Q-5 53 11 36Q8 14 33 13Z'),
+    flat(coral,'M12 65Q63 104 91 39Q97 50 87 64Q90 85 69 85Q53 102 35 86Q13 88 14 68Z'),
+    pair(circ(lemon,28,33,9,3),circ(gold,28,33,4,0)),
+    path(lemon,'M24 52Q24 24 50 24Q76 24 76 52Q76 79 50 79T24 52Z',3),
+    pair(eye(38,47,3.7),circ(cream,44,61,9,0),line('M50 59Q45 66 40 62',ink,2.5)),
+    nose(50,56,0.9),gleam('M18 31Q18 22 26 21')))
+
+  obj('Raccoon',
+    pair(path(stone,'M12 43Q7 13 16 12T41 29Z'),flat(pale,'M18 20Q16 27 20 35L31 29Z')),
+    path(shade,'M4 58Q15 23 50 23Q85 23 96 58L87 60L92 65Q75 73 60 84Q50 91 40 84Q25 73 8 65L13 60Z'),
+    pair(flat(ink,'M6 54C26 55 25 35 41 44C50 51 45 66 34 68L13 63L18 59L5 57Z'),
+      shine(32,52,2.5)),
+    flat(pale,'M27 73Q50 49 73 73L58 82Q50 89 42 82Z'),nose(50,70,1.05),
+    flat(stone,'M43 26Q50 25 57 26L50 42Z'),gleam('M25 39L32 34'))
+
+  obj('Frog',
+    path(green,'M11 44Q8 17 28 17Q43 17 45 30H55Q57 17 72 17Q92 17 89 44C104 66 84 85 50 85S-4 66 11 44Z'),
+    flat(leaf,'M10 63C28 84 82 78 92 55C93 85 25 95 10 63'),
+    pair(circ(cream,28,35,11,2.8),eye(29,35,6)),cheeks(20,54),
+    line('M28 56Q50 73 72 56'),pair(dot(45,47,1.8)),gleam('M15 28Q17 22 23 21',2.5))
+
+  obj('Tiger',twist(-5,
+    pair(circ(orange,23,26,14),circ(ink,23,26,7,0)),
+    path(orange,'M9 55Q14 19 50 19Q86 19 91 55Q94 89 50 89T9 55'),
+    flat(coral,'M11 57Q21 81 50 80Q82 81 89 54Q90 87 50 87Q12 87 11 57'),
+    pair(flat(ink,'M28 25L37 21L41 38Z M12 43L25 51L11 51Z M11 57L24 60L13 65Z'),
+      flat(cream,'M23 39Q34 35 42 47Q29 43 23 39'),eye(34,52,4),
+      circ(cream,41,67,12,0),line('M50 66Q45 74 39 69',ink,2.8)),
+    flat(ink,'M44 20H56L50 39Z'),nose(50,62),gleam('M14 25L18 20',2.5)))
+
+  obj('Duck',
+    path(orange,'M75 34L91 36Q98 37 91 44L76 52L66 46Z'),
+    path(lemon,'M36 45Q29 17 54 14C76 11 88 35 75 51C98 77 74 88 44 88C18 88 5 72 5 43Q24 58 36 45Z'),
+    flat(gold,'M9 59Q23 80 50 80Q76 80 81 61C87 79 66 86 44 86Q17 86 9 59'),
+    path(gold,'M56 59Q49 85 24 62Q34 63 43 57Q50 53 56 59Z',2.8),
+    eye(66,34,4.2),oval(blush,56,42,5,3,0),gleam('M42 31Q44 23 53 21',4))
+
+  obj('Crab',
+    pair(line('M25 62Q12 57 8 64M29 67Q13 68 12 77M36 74Q24 77 24 86',ink,4),
+      path(coral,'M27 59Q5 53 6 33Q6 23 15 18L18 33L27 22Q36 34 24 44L35 50Z'),
+      flat(red,'M8 34Q13 44 22 43L20 45L27 50L24 55Q10 50 8 34'),
+      circ(pale,36,33,10,3),eye(36,34,5)),
+    path(coral,'M19 58Q19 41 36 41H64Q81 41 81 58Q80 80 50 80T19 58'),
+    flat(red,'M21 58Q33 71 50 71T79 58Q77 78 50 78Q23 78 21 58'),
+    line('M43 55Q50 62 57 55',ink,3),gleam('M27 53Q29 48 34 48',3))
+
+  obj('Whale',twist(-7,
+    path(blue,'M6 58C6 22 45 11 63 43Q69 53 75 46Q62 37 67 20Q78 21 81 32Q87 21 96 23Q97 38 86 45C89 81 60 86 41 86Q6 86 6 58Z'),
+    flat(azure,'M57 40Q71 62 84 46Q86 67 70 76L43 73Q63 63 57 40'),
+    flat(sky,'M8 62C26 74 62 80 81 57Q74 85 41 84Q13 84 8 62'),
+    path(blue,'M46 57Q56 68 66 61Q61 79 44 70',3),
+    eye(25,52,4),line('M8 62Q15 66 20 63',ink,2.8),gleam('M18 40Q24 32 35 32',4)))
+
+  obj('Fish',twist(-9,
+    path(orange,'M74 43L92 28Q100 51 90 70L73 56Z'),
+    line('M81 47L88 43M81 53L88 57',coral,3),
+    path(coral,'M31 32Q47 8 64 18L60 36Z M30 69Q44 91 61 80L57 64Z'),
+    path(gold,'M5 50C22 14 63 19 81 50C61 82 21 84 5 50Z'),
+    flat(orange,'M10 55Q48 72 77 48Q53 96 10 55'),
+    flat(cream,'M34 27Q42 26 47 27Q37 50 47 73Q41 74 34 73Q25 48 34 27M59 32L66 36Q61 50 66 64L59 68Q51 50 59 32'),
+    path(coral,'M43 51Q48 44 58 44Q58 55 47 58Z',2.7),eye(21,49,4.3),gleam('M18 42L25 36',2.8),
+    line('M5 50C22 14 63 19 81 50C61 82 21 84 5 50Z')))
+
+  obj('Turtle',inset(twist(22,
+    path(mint,'M39 33Q29 7 50 6Q71 7 61 33Z'),
+    pair(dot(42,18,2.6),path(mint,'M30 34Q5 33 6 63Q12 73 22 59L34 53Z'),
+      path(mint,'M30 70Q11 82 23 91Q34 94 42 78Z'),
+      flat(teal,'M9 62Q22 57 22 48L23 56Q13 70 9 62')),
+    path(mint,'M43 79L50 94L57 79Z',3),oval(leaf,50,55,31,32),
+    oval(green,50,55,25,26,2.8),
+    path(leaf,'M50 40L63 48V62L50 70L37 62V48Z',2.6),
+    line('M50 29V40M63 48L72 42M63 62L72 68M50 70V81M37 62L28 68M37 48L28 42',ink,2.6),
+    gleam('M32 44L37 38',3.4),shine(42,35,1.6))))
+
+  obj('Owl',
+    pair(oval(gold,34,86,9,6,3)),
+    path(lilac,'M13 51L11 9L32 20Q50 14 68 20L89 9L87 51C87 77 75 87 50 87S13 77 13 51Z'),
+    oval(cream,50,64,27,21,0),
+    pair(path(plum,'M15 41Q25 67 16 76Q1 77 15 41Z',3),
+      circ(cream,33,42,17,2.9),eye(33,42,8),
+      line('M37 67L41 70L45 67',tan,2.6)),
+    path(gold,'M42 53L50 47L58 53L50 62Z',2.8),
+    gleam('M37 24L44 23',2.5),line('M46 74L50 77L54 74',tan,2.6))
+
+  obj('Penguin',twist(7,
+    pair(oval(gold,34,87,12,6,3)),
+    path(stone,'M20 42C16 24 33 7 50 7S84 24 80 42C100 71 86 80 78 66Q75 87 50 87T22 66C14 80 0 71 20 42Z'),
+    flat(ink,'M20 46Q21 61 32 68L50 76L68 68Q80 60 80 46Q94 67 86 70L77 62Q74 85 50 85Q23 85 23 62L14 70Q6 67 20 46'),
+    flat(pale,'M50 27C38 13 19 32 30 46C16 77 38 83 50 83S84 77 70 46C81 32 62 13 50 27'),
+    pair(eye(38,39,4)),path(gold,'M41 48Q50 41 59 48L50 55Z',2.8),
+    gleam('M31 22Q36 16 43 15',3.2)))
+
+  obj('Ladybug',twist(-23,
+    pair(line('M44 20Q43 12 34 8M22 44L11 39M17 56H7M23 68L10 74'),
+      dot(34,8,3)),oval(ink,50,30,22,16),pair(shine(41,23,3.5)),
+    path(coral,'M50 30C91 30 101 93 50 93S9 30 50 30Z'),
+    flat(red,'M18 63Q29 87 57 80Q75 76 79 56Q86 92 50 91Q20 91 18 63'),
+    pair(dot(36,48,6),dot(29,65,5),dot(39,79,4.5)),line('M50 31V92'),
+    gleam('M24 49Q28 40 37 37',3.2)))
+
+  obj('Bee',twist(-12,
+    path(ink,'M76 56L93 61L76 67Z'),
+    path(sky,'M45 44C26 4 50 -3 59 31C73 2 101 23 70 46Z'),
+    line('M59 31L58 41',ink,2.6),gleam('M44 21Q45 16 49 19M71 25L76 23',2.6),
+    path(lemon,'M9 60Q9 33 46 33Q82 33 85 61Q82 85 46 85Q9 85 9 60Z'),
+    flat(gold,'M13 67Q56 87 83 55Q82 83 46 83Q22 83 13 67'),
+    flat(ink,'M40 34Q30 55 40 84H51Q41 59 51 34Z M60 34Q51 60 63 83L73 79Q63 58 71 39Z'),
+    eye(23,56,4.2),line('M10 63Q17 68 21 64',ink,2.6),gleam('M18 47L25 43',2.7)))
+
+  obj('Jellyfish',twist(7,
+    path(lilac,'M19 51V75C19 93 30 90 30 76V67Q33 61 36 67V85C36 97 46 97 46 85V71Q50 65 54 71V83C54 96 64 96 64 80V67Q67 61 70 67V76C70 91 81 89 81 75V51Z'),
+    path(pink,'M11 50C11 -5 89 -5 89 50C89 60 77 66 70 56Q60 67 50 56Q40 67 30 56C23 65 11 60 11 50Z'),
+    flat(berry,'M13 46Q20 58 30 49Q41 58 50 49Q60 58 70 49Q82 58 87 44Q89 65 70 54Q60 64 50 54Q40 64 30 54Q14 63 13 46'),
+    pair(eye(34,38,3.5)),line('M45 42Q50 47 55 42',ink,2.8),gleam('M23 30Q27 21 38 18',4)))
+
+  obj('Butterfly',
+    pair(line('M50 40Q50 20 39 12',ink,3.2),dot(39,12,3.4),
+      path(blue,'M49 46C39 25 10 11 6 25Q2 47 21 58C0 87 30 101 49 66Z'),
+      flat(azure,'M21 60L44 46L47 65Q32 90 19 83Q6 77 21 60'),
+      path(sky,'M45 57Q21 60 15 34Q29 30 45 57Z',2.6),
+      circ(mint,28,69,7,2.6),gleam('M12 27Q15 24 21 26',2.6)),
+    oval(ink,50,58,6,21),circ(ink,50,39,7),gleam('M48 36L50 35',2.5))
+
+  obj('Octopus',inset(twist(-7,
+    path(coral,'M20 53C11 28 31 10 50 10S89 28 80 53Q78 64 90 66C104 68 92 88 74 77C78 95 59 96 50 79C41 96 22 95 26 77C8 88 -4 68 10 66Q22 64 20 53Z'),
+    flat(red,'M20 44Q37 70 79 45Q74 69 92 68Q95 80 74 75Q66 65 64 72Q71 84 66 88Q54 88 50 75Q46 88 34 88Q29 84 36 72Q34 65 26 75Q5 80 8 68Q26 69 20 44'),
+    pair(eye(35,43,4.3),line('M26 77L31 72',ink,3)),oval(blush,50,54,7,7,2.7),dot(50,54,2.9),
+    gleam('M29 31Q34 21 44 19',4))))
+
+  globalThis.animalArt=art
+})()
+
+</script>
+
+<script>
+/* Raster cutting for arbitrary silhouettes. All coordinates are board pixels.
+ * A stroke blocks adjacency between pixel centres, so no area is ever erased.
+ * Four-connected flood fills determine the actual number of pieces. */
+(function (root) {
+  'use strict';
+
+  function create(source, width, height, options = {}) {
+    if(width == null) width = source.width;
+    if(height == null) height = source.height;
+    source = source.data || source;
+    const size = width * height;
+    const rgba = source.length === 4 * size;
+    if (!Number.isInteger(width) || !Number.isInteger(height) ||
+        width <= 0 || height <= 0 || (!rgba && source.length !== size)) {
+      throw new RangeError('Expected a width × height mask or RGBA image.');
+    }
+    const body = new Uint8Array(size);
+    const initial = new Uint16Array(size);
+    let area = 0;
+    for (let i = 0; i < size; i++) {
+      if (rgba ? source[i * 4 + 3] >= 128 : source[i]) {
+        body[i] = initial[i] = 1;
+        area++;
+      }
+    }
+    if (!area) throw new RangeError('Cannot cut an empty silhouette.');
+
+    const tolerance = options.tolerance == null ? width * 0.02 : options.tolerance;
+    const minArea = options.minArea == null ? Math.ceil(area * 0.004) : options.minArea;
+    const wall = new Uint8Array(size);
+    const queue = new Uint32Array(area);
+    const history = [];
+
+    function components(before) {
+      const ids = new Uint16Array(size);
+      const counts = [0];
+      const parents = [0];
+      for (let i = 0; i < size; i++) {
+        if (!body[i] || ids[i]) continue;
+        const id = counts.length;
+        if (id > 65535) throw new RangeError('Too many disconnected regions.');
+        const owner = before[i];
+        ids[i] = id;
+        let end = 1;
+        queue[0] = i;
+        for (let head = 0; head < end; head++) {
+          const p = queue[head], x = p % width, w = wall[p];
+          if (x && !(w & 1) && !ids[p-1] && before[p-1] === owner) {
+            ids[p-1] = id;
+            queue[end++] = p-1;
+          }
+          if (x < width-1 && !(w & 2) && !ids[p+1] && before[p+1] === owner) {
+            ids[p+1] = id;
+            queue[end++] = p+1;
+          }
+          if (p >= width && !(w & 4) && !ids[p-width] && before[p-width] === owner) {
+            ids[p-width] = id;
+            queue[end++] = p-width;
+          }
+          if (p < size-width && !(w & 8) && !ids[p+width] && before[p+width] === owner) {
+            ids[p+width] = id;
+            queue[end++] = p+width;
+          }
+        }
+        counts.push(end);
+        parents.push(owner);
+      }
+      return { ids, counts, parents };
+    }
+
+    // Small detached accents belong to the nearest point of the main body.
+    // Anchor them once so they never count as accidental bonus pieces.
+    function findAccents() {
+      const { ids, counts } = components(initial);
+      if (counts.length === 2) return [];
+      let main = 1;
+      for (let i = 2; i < counts.length; i++) if (counts[i] > counts[main]) main = i;
+      const frontier = new Uint32Array(size);
+      const nearest = new Uint32Array(size);
+      const anchor = new Uint32Array(counts.length);
+      let end = 0, left = counts.length - 2;
+      const accents = [];
+      for (let p = 0; p < size; p++) {
+        if (ids[p] === main) {
+          nearest[p] = p + 1;
+          frontier[end++] = p;
+        } else if (ids[p]) {
+          body[p] = 0;
+          accents.push(p);
+        }
+      }
+      function visit(p, source) {
+        if (nearest[p]) return;
+        nearest[p] = source;
+        frontier[end++] = p;
+        if (ids[p] && !anchor[ids[p]]) {
+          anchor[ids[p]] = source;
+          left--;
+        }
+      }
+      for (let head = 0; left && head < end; head++) {
+        const p = frontier[head], x = p % width, source = nearest[p];
+        if (x) visit(p-1, source);
+        if (x < width-1) visit(p+1, source);
+        if (p >= width) visit(p-width, source);
+        if (p < size-width) visit(p+width, source);
+      }
+      return accents.map(p => [p, anchor[ids[p]] - 1]);
+    }
+    const accents = findAccents();
+
+    function measure(labels, n) {
+      const pieces = Array.from({ length: n }, (_, i) => ({
+        id: i+1, area: 0, cx: 0, cy: 0,
+        minX: width, minY: height, maxX: -1, maxY: -1
+      }));
+      let i = 0;
+      for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++, i++) {
+          if (!labels[i]) continue;
+          const p = pieces[labels[i]-1];
+          p.area++;
+          p.cx += x;
+          p.cy += y;
+          if (x < p.minX) p.minX = x;
+          if (x > p.maxX) p.maxX = x;
+          if (y < p.minY) p.minY = y;
+          p.maxY = y;
+        }
+      }
+      for (const p of pieces) {
+        p.cx = p.cx / p.area + 0.5;
+        p.cy = p.cy / p.area + 0.5;
+      }
+      return pieces;
+    }
+
+    let state = { labels: initial, pieces: measure(initial, 1), cuts: [], edges: [] };
+
+    // Intersect the stroke with the horizontal and vertical links of the grid.
+    // A consistent half-open rule at pixel centres prevents diagonal pinholes.
+    function barriers(x1, y1, x2, y2) {
+      wall.fill(0);
+      if (y2 < y1 || (y1 === y2 && x2 < x1)) {
+        [x1, y1, x2, y2] = [x2, y2, x1, y1];
+      }
+      const length = Math.hypot(x2-x1, y2-y1);
+      const ux = (x2-x1)/length, uy = (y2-y1)/length;
+      const contacts = [];
+      const labels = state.labels;
+      const eps = 1e-7;
+      if (uy > 0) {
+        const start = Math.max(0, Math.ceil(y1 - tolerance*uy - 0.5));
+        const stop = Math.min(height-1, Math.floor(y2 + tolerance*uy - 0.5));
+        for (let y = start; y <= stop; y++) {
+          const t = (y+0.5-y1)/uy;
+          const x = Math.ceil(x1 + t*ux - 0.5 - eps);
+          if (x <= 0 || x >= width) continue;
+          const b = y*width + x, a = b-1;
+          if (!body[a] || labels[a] !== labels[b]) continue;
+          wall[a] |= 2;
+          wall[b] |= 1;
+          contacts.push({ a, b, t });
+        }
+      }
+      if (ux !== 0) {
+        const reach = tolerance * Math.abs(ux);
+        const start = Math.max(0, Math.ceil(Math.min(x1,x2) - reach - 0.5));
+        const stop = Math.min(width-1, Math.floor(Math.max(x1,x2) + reach - 0.5));
+        for (let x = start; x <= stop; x++) {
+          const t = (x+0.5-x1)/ux;
+          const yc = y1 + t*uy;
+          const y = ux > 0 ? Math.floor(yc + 0.5 + eps) : Math.ceil(yc - 0.5 - eps);
+          if (y <= 0 || y >= height) continue;
+          const b = y*width+x, a = b-width;
+          if (!body[a] || labels[a] !== labels[b]) continue;
+          wall[a] |= 8;
+          wall[b] |= 4;
+          contacts.push({ a, b, t });
+        }
+      }
+      return { contacts, x1, y1, ux, uy };
+    }
+
+    function split({ ids, counts, parents }, contacts) {
+      const largest = new Uint16Array(state.pieces.length+1);
+      for (let i = 1; i < counts.length; i++) {
+        if (counts[i] > counts[largest[parents[i]]]) largest[parents[i]] = i;
+      }
+      const remap = new Uint16Array(counts.length);
+      let n = 0;
+      for (let i = 1; i < counts.length; i++) {
+        if (counts[i] >= minArea || largest[parents[i]] === i) remap[i] = ++n;
+      }
+      // Rejoin tiny chips to an adjacent fragment of their original piece.
+      // Propagation along shared edges keeps every merged piece connected.
+      let left = counts.length - 1 - n;
+      while (left) {
+        const previous = left;
+        for (const { a, b } of contacts) {
+          const u = ids[a], v = ids[b];
+          if (!remap[u] && remap[v]) { remap[u] = remap[v]; left--; }
+          if (!remap[v] && remap[u]) { remap[v] = remap[u]; left--; }
+        }
+        if (previous === left) throw new Error('Disconnected fragment.');
+      }
+      if (n < counts.length-1) {
+        for (let i = 0; i < size; i++) ids[i] = remap[ids[i]];
+      }
+      for (const [p, anchor] of accents) ids[p] = ids[anchor];
+      return n;
+    }
+
+    function visibleEdges({ contacts, x1, y1, ux, uy }, labels) {
+      const ts = [];
+      for (const { a, b, t } of contacts) if (labels[a] !== labels[b]) ts.push(t);
+      ts.sort((a, b) => a-b);
+      const pad = 0.5 / Math.max(Math.abs(ux), Math.abs(uy));
+      const edges = [];
+      for (let i = 0; i < ts.length;) {
+        const start = ts[i++] - pad;
+        while (i < ts.length && ts[i] - ts[i-1] <= 1.5) i++;
+        const end = ts[i-1] + pad;
+        edges.push({
+          x1: x1 + start*ux, y1: y1 + start*uy,
+          x2: x1 + end*ux, y2: y1 + end*uy
+        });
+      }
+      return edges;
+    }
+
+    function cut(x1, y1, x2, y2, maxPieces = Infinity) {
+      const miss = { ok: false, reason: 'miss', added: 0 };
+      if (![x1,y1,x2,y2].every(Number.isFinite) || (x1 === x2 && y1 === y2)) return miss;
+      const stroke = barriers(x1, y1, x2, y2);
+      if (!stroke.contacts.length) return miss;
+      const result = components(state.labels);
+      if (result.counts.length-1 === state.pieces.length) return miss;
+      const n = split(result, stroke.contacts);
+      const added = n - state.pieces.length;
+      if (!added) return miss;
+      if (n > maxPieces) return { ok: false, reason: 'over', added: 0 };
+      const labels = result.ids;
+      history.push(state);
+      state = {
+        labels, pieces: measure(labels, n),
+        cuts: state.cuts.concat({ x1, y1, x2, y2 }),
+        edges: state.edges.concat(visibleEdges(stroke, labels))
+      };
+      return { ok: true, reason: null, added };
+    }
+
+    return {
+      width, height, area, cut,
+      get labels() { return state.labels; },
+      get pieces() { return state.pieces; },
+      get cuts() { return state.cuts; },
+      edges() { return state.edges; },
+      undo() {
+        if (!history.length) return false;
+        state = history.pop();
+        return true;
+      }
+    };
+  }
+
+  root.SliceGeometry = { create };
+  if (typeof module === 'object' && module.exports) module.exports = root.SliceGeometry;
+})(globalThis);
+
+</script>
+<script>
+(function (root) {
+  'use strict';
+
+  const unit = x => Math.min(1, Math.max(0, x));
+  const roundScore = x => Math.round(1000 * unit(x)) / 10;
+
+  // Monotone chain. The leftmost and rightmost pixel corners at each y
+  // contain every possible vertex of the silhouette's convex hull.
+  function hullArea(points) {
+    function chain(start, step) {
+      const stack = [];
+      for (let i = start; points[i]; i += step) {
+        const p = points[i];
+        while (stack.length >= 2) {
+          const a = stack[stack.length - 2], b = stack[stack.length - 1];
+          if ((b.x - a.x) * (p.y - a.y) > (b.y - a.y) * (p.x - a.x)) break;
+          stack.pop();
+        }
+        stack.push(p);
+      }
+      let twiceArea = 0;
+      for (let i = 1; i < stack.length; i++) {
+        const a = stack[i - 1], b = stack[i];
+        twiceArea += a.x * b.y - b.x * a.y;
+      }
+      return twiceArea;
+    }
+    return Math.abs(chain(0, 1) + chain(points.length - 1, -1)) / 2;
+  }
+
+  // Pass the original, uncut silhouette once per round. A binary mask or
+  // RGBA ImageData works. Color, internal outlines and padding don't matter.
+  function analyze(source, width = source.width, height = source.height) {
+    const size = width * height;
+    let mask = source.data || source;
+    if (!(Number.isInteger(width) && Number.isInteger(height) && width > 0 && height > 0)
+        || (mask.length !== size && mask.length !== size * 4)) {
+      throw new RangeError('Expected one mask value or four RGBA bytes per pixel');
+    }
+    if (mask.length === size * 4) {
+      const bytes = mask;
+      mask = new Uint8Array(size);
+      for (let i = 0; i < size; i++) mask[i] = bytes[4 * i + 3] >= 128;
+    }
+    const corners = [];
+    let area = 0, sumX = 0, sumY = 0;
+    let previousLeft = width, previousRight = -1;
+    let runs = 0, diagonalRuns = 0;
+    let minX = width, maxX = -1, minY = height, maxY = -1;
+    let minSum = Infinity, maxSum = -Infinity, minDiff = Infinity, maxDiff = -Infinity;
+
+    for (let y = 0; y <= height; y++) {
+      let left = width, right = -1;
+      if (y < height) {
+        for (let x = 0, i = y * width; x < width; x++, i++) {
+          if (!mask[i]) continue;
+          area++;
+          sumX += x;
+          sumY += y;
+          if (x < left) left = x;
+          right = x;
+          if (!x || !mask[i - 1]) runs++;
+          if (!y || !mask[i - width]) runs++;
+          if (!y || !x || !mask[i - width - 1]) diagonalRuns++;
+          if (!y || x === width - 1 || !mask[i - width + 1]) diagonalRuns++;
+        }
+      }
+      if (right >= left) {
+        minX = Math.min(minX, left);
+        maxX = Math.max(maxX, right);
+        minY = Math.min(minY, y);
+        maxY = y;
+        minSum = Math.min(minSum, left + y);
+        maxSum = Math.max(maxSum, right + y);
+        minDiff = Math.min(minDiff, left - y);
+        maxDiff = Math.max(maxDiff, right - y);
+      }
+      if (right >= 0 || previousRight >= 0) {
+        corners.push({ x: Math.min(left, previousLeft), y },
+                     { x: Math.max(right, previousRight) + 1, y });
+      }
+      previousLeft = left;
+      previousRight = right;
+    }
+    if (!area) throw new RangeError('Cannot analyze an empty silhouette');
+
+    // Center symmetry means any line through the centroid is an exact half.
+    // Measure non-overlap after a half turn around that point.
+    const sx = Math.round(2 * sumX / area), sy = Math.round(2 * sumY / area);
+    let overlap = 0;
+    for (let y = minY; y <= maxY; y++) {
+      const ry = sy - y;
+      if (ry < minY || ry > maxY) continue;
+      for (let x = minX; x <= maxX; x++) {
+        const rx = sx - x;
+        if (mask[y * width + x] && rx >= minX && rx <= maxX && mask[ry * width + rx]) overlap++;
+      }
+    }
+
+    // A convex object has one continuous run per intersecting line. Extra
+    // runs measure holes and notches. Diagonal scan lines are closer together.
+    const convexRuns = maxX - minX + maxY - minY + 2
+      + Math.SQRT1_2 * (maxSum - minSum + maxDiff - minDiff + 2);
+    const fragmentation = unit(1 - convexRuns / (runs + Math.SQRT1_2 * diagonalRuns));
+    const concavity = unit(1 - area / hullArea(corners));
+    const asymmetry = unit(1 - overlap / area);
+    const complexity = 0.4 * unit(concavity / 0.35) + 0.4 * unit(asymmetry / 0.4)
+                     + 0.2 * unit(fragmentation / 0.35);
+    return { area, concavity, asymmetry, fragmentation, complexity };
+  }
+
+  function difficulty(geometry) {
+    const c = typeof geometry === 'number' ? geometry : geometry && geometry.complexity;
+    return Number.isFinite(c) ? unit(c) : 0;
+  }
+
+  function tolerance(target, geometry) {
+    if (!Number.isInteger(target) || target < 2 || target > 6) {
+      throw new RangeError('The roll must be an integer from 2 to 6');
+    }
+    // Each additional cut adds 10%. Geometry adds up to 30% for halves,
+    // rising to 40% for sixths. Round before use so the UI value is exact.
+    const cuts = target - 2;
+    return Math.round(100 + 10 * cuts + (30 + 2.5 * cuts) * difficulty(geometry)) / 100;
+  }
+
+  function score(areas, target, geometry) {
+    const multiplier = tolerance(target, geometry);
+    const valid = Array.from(areas).filter(a => Number.isFinite(a) && a > 0);
+    const count = valid.length;
+    const total = valid.reduce((sum, a) => sum + a, 0);
+    const shares = valid.map(a => a / total);
+    // Relative RMS area error. A 60/40 split has 20% error. A piece twice
+    // the ideal size hurts more than a few small misses spread across pieces.
+    const error = count ? Math.sqrt(shares.reduce((sum, s) => sum + (count * s - 1) ** 2, 0) / count) : 1;
+    // Both missing and extra pieces cost points. Difficulty never refunds
+    // this penalty or rewards an untouched object, even on a high roll.
+    const countFactor = count < 2 ? 0 : ((Math.min(count, target) - 1) / (Math.max(count, target) - 1)) ** 2;
+    return {
+      score: roundScore(countFactor * (1 - error / multiplier)),
+      rawScore: roundScore(countFactor * (1 - error)),
+      error, shares, count, target, countFactor, complexity: difficulty(geometry),
+      tolerance: multiplier, multiplier,
+    };
+  }
+
+  const api = { analyze, score, tolerance };
+  root.SliceScore = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(globalThis);
+
+</script>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const ctx = $('board').getContext('2d');
+const N = 720, VIEW = 900, PAD = (VIEW-N)/2, LIMIT = 15000, ROUNDS = 5;
+const ink = '#182035', red = '#ff593f';
+const reduced = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : {matches:false};
+const pick = n => Math.floor(Math.random()*n);
+const clamp = (v,lo,hi) => Math.max(lo,Math.min(hi,v));
+const easeOut = t => 1 - Math.pow(1-t,3);
+const stamp = score => score.toFixed(1).replace(/\.0$/,'');
+const percent = n => (100*n).toFixed(1).replace(/\.0$/,'')+'%';
+function storage(key,val) {
+  try {
+    if (val === undefined) return localStorage.getItem('slice-dice.'+key);
+    localStorage.setItem('slice-dice.'+key,val);
+  } catch {}
+}
+const stored = storage('best');
+let best = stored == null ? null : Number(stored), sound = storage('sound') !== 'off';
+let audio;
+function unlock() {
+  try {
+    if (!sound) return;
+    if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+    if (audio.state === 'suspended') audio.resume().catch(()=>{});
+  } catch {}
+}
+// Short physical taps and filtered swipes. No backing track or downloaded sound.
+function fx(type) {
+  try {playEffect(type)} catch {audio=null}
+}
+function playEffect(type) {
+  if (!sound || !audio || audio.state!=='running') return;
+  const t=audio.currentTime, noise = type==='swipe' || type==='split';
+  const gain=audio.createGain(), end = t+({swipe:.11,split:.22,die:.045,miss:.095}[type]||.07);
+  let src;
+  if (noise) {
+    const buf=audio.createBuffer(1,Math.ceil((end-t)*audio.sampleRate),audio.sampleRate);
+    const data=buf.getChannelData(0);
+    for (let i=0;i<data.length;i++) data[i]=Math.random()*2-1;
+    src=audio.createBufferSource(); src.buffer=buf;
+    const filter=audio.createBiquadFilter(); filter.type='bandpass'; filter.Q.value=.82;
+    filter.frequency.setValueAtTime(type==='split'?1700:4800,t);
+    filter.frequency.exponentialRampToValueAtTime(310,end);
+    src.connect(filter).connect(gain);
+  } else {
+    src=audio.createOscillator(); src.type='triangle';
+    const pitch={die:535,miss:146,button:435,undo:265,tick:720,land:610}[type]||300;
+    src.frequency.setValueAtTime(pitch,t);
+    src.frequency.exponentialRampToValueAtTime(pitch*.48,end);
+    src.connect(gain);
+  }
+  gain.gain.setValueAtTime(.0001,t);
+  gain.gain.exponentialRampToValueAtTime(noise?.28:.12,t+.005);
+  gain.gain.exponentialRampToValueAtTime(.0001,end);
+  gain.connect(audio.destination);src.start(t);src.stop(end+.01);
+}
+function soundIcon() {
+  $('audioBtn').setAttribute('aria-label',sound?'Mute sound':'Turn on sound');
+  $('audioBtn').setAttribute('aria-pressed',String(sound));
+  $('audioBtn').querySelector('use').setAttribute('href',sound?'#sound-on':'#sound-off');
+}
+$('audioBtn').onclick=()=>{sound=!sound;storage('sound',sound?'on':'off');soundIcon();unlock();fx('button')};
+soundIcon();
+
+const library=[...objectArt,...foodArt,...animalArt];
+for (const art of library) {
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="720" height="720" viewBox="0 0 100 100" stroke="#182035" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">'+art.body+'</svg>';
+  art.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
+function canvas(w,h=w){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+function deal(){
+  const deck=library.slice();
+  for(let i=deck.length-1;i>0;i--){const j=pick(i+1);[deck[i],deck[j]]=[deck[j],deck[i]]}
+  return deck.slice(0,ROUNDS).map(art=>{
+    const img=new Image();img.src=art.src;
+    return {art,img,target:2+pick(5)};
+  });
+}
+const dots={2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function die(el,n) {
+  if(el.dataset.n===String(n))return;
+  el.dataset.n=n;
+  el.innerHTML=dots[n].map(v=>'<i style="left:'+(24+26*(v%3))+'%;top:'+(21+26*Math.floor(v/3))+'%"></i>').join('');
+}
+die($('sampleDie'),4);
+let phase='menu', deck, round, results=[], target, board, metric, sprite, pixels, pieces, drag=null;
+let stageTime, pausedAt=null, animation, remaining=LIMIT, tickNumber, lastFace, hint, gameId=0;
+let splitLabels=[], finalResult;
+function slide(id) {
+  for (let el of document.querySelectorAll('.screen')) el.hidden=el.id!==id;
+  $('game').classList.toggle('inGame',id!=='menu');
+  $('progress').hidden=id!=='round';$('best').hidden=id!=='menu';
+  $('pauseBtn').hidden=id!=='round';$('homeBtn').hidden=id!=='report';
+}
+function menu(){
+  ++gameId;phase='menu';drag=null;pausedAt=null;cancelAnimationFrame(animation);
+  $('bestScore').textContent=best==null?'—':stamp(best);
+  slide('menu');clearNotice();
+}
+function start(){unlock();fx('button');gameId++;results=[];round=0;deck=deal();beginRound()}
+function fit(){
+  const {width,height}=$('playfield').getBoundingClientRect();
+  const side=Math.floor(Math.min(width,height,595));
+  $('surface').style.setProperty('--board',side+'px');
+  if(phase==='result')arrangeShares();
+}
+if (window.ResizeObserver) new ResizeObserver(fit).observe($('playfield'));
+else window.addEventListener('resize',fit);
+function readyImage(img){
+  if(img.complete && img.naturalWidth)return Promise.resolve();
+  return new Promise((resolve,reject)=>{
+    const timeout=setTimeout(()=>done(false),6000);
+    function done(success){
+      clearTimeout(timeout);img.onload=img.onerror=null;
+      if(success)resolve();else reject(new Error('Image unavailable'));
+    }
+    img.onload=()=>done(true);img.onerror=()=>done(false);
+    if(img.complete)done(img.naturalWidth>0);
+  });
+}
+async function beginRound(){
+  const token=gameId;
+  cancelAnimationFrame(animation);
+  phase='loading';drag=null;splitLabels=[];pausedAt=null;clearNotice();
+  slide('round');$('roundNumber').textContent=round+1;
+  $('cube').hidden=false;$('cube').style.transform='none';die($('cube'),5);
+  $('roundGrade').hidden=true;$('instruction').textContent='Rolling…';
+  document.querySelector('.timeRow').hidden=false;
+  $('controls').hidden=false;$('controls').style.visibility='hidden';$('after').hidden=true;
+  $('pauseBtn').disabled=true;$('labels').textContent='';timer(LIMIT);
+  $('playfield').style.cursor='default';ctx.clearRect(0,0,VIEW,VIEW);
+  const {img,art,target:roll}=deck[round];target=roll;fit();
+  try {
+    await readyImage(img);
+    if(token!==gameId)return;
+    sprite=canvas(N);
+    const c=sprite.getContext('2d',{willReadFrequently:true});c.drawImage(img,0,0,N,N);
+    pixels=c.getImageData(0,0,N,N);
+    board=SliceGeometry.create(pixels);
+    metric=SliceScore.analyze(pixels);
+  } catch(error) {
+    if(token!==gameId)return;
+    phase='loadError';dialog('loadError');return;
+  }
+  $('board').setAttribute('aria-label',art.name+'. Swipe from edge to edge to slice.');
+  lastFace=0;phase='roll';stageTime=performance.now();$('pauseBtn').disabled=false;
+  if(document.hidden)pause();
+  else frame(stageTime);
+}
+function timer(ms){
+  remaining=ms;
+  $('timeFill').style.transform='scaleX('+ms/LIMIT+')';
+  $('timeFill').style.background=ms<=3000?red:ms<=6000?'#ffaf32':'var(--green)';
+  $('seconds').textContent=(Math.ceil(ms/100)/10).toFixed(1);
+  if(ms<=3000 && ms>0 && tickNumber!==Math.ceil(ms/1000)){
+    tickNumber=Math.ceil(ms/1000);fx('tick');
+  }
+}
+function frame(now){
+  if(pausedAt!==null)return;
+  const t=Math.max(0,now-stageTime);
+  if(phase==='roll'){
+    const quick=reduced.matches, intro=quick?70:310, duration=quick?500:980;
+    const k=clamp((t-intro)/duration,0,1);
+    const v=quick?1:clamp(t/320,0,1);
+    draw(quick?1:.84+.16*easeOut(v)+.05*Math.sin(v*Math.PI));
+    const flip=Math.floor((1-(1-k)**1.45)*12);
+    if(lastFace!==flip && k<1){
+      lastFace=flip;
+      if(!quick){die($('cube'),2+((flip*3+3)%5));fx('die')}
+    }
+    const jump=Math.abs(Math.sin(2.5*k*Math.PI))*(1-k);
+    if(!quick)$('cube').style.transform='translateY('+(-25*jump)+'px) rotate('+(540*easeOut(k)-180-180*(1-k)**3)+'deg) scale('+(1+.19*jump)+')';
+    if(k===1){
+      die($('cube'),target);$('cube').style.transform='';fx('land');
+      $('instruction').textContent=target+' equal pieces';
+      $('controls').style.visibility='visible';$('playfield').style.cursor='crosshair';
+      updateCount();phase='play';tickNumber=4;stageTime=now;
+    }
+  } else if(phase==='play'){
+    timer(Math.max(0,LIMIT-t));
+    if(remaining<=0){finish(true);return}
+  } else if(phase==='split'){
+    const u=clamp(t/(reduced.matches?1:680),0,1);
+    const s=u===1?1:1-Math.pow(1-u,3)*Math.cos(u*5.6);
+    renderPieces(s);
+    if(u===1){showResult();return}
+  } else return;
+  animation=requestAnimationFrame(frame);
+}
+function updateCount(){
+  const n=board.pieces.length;
+  $('count').textContent=n+' of '+target+' pieces';
+  $('slots').innerHTML=Array.from({length:target},(_,i)=>i<n?'<i class="on"></i>':'<i></i>').join('');
+  $('undoBtn').disabled=!board.cuts.length;
+}
+function clearNotice(){clearTimeout(hint);$('notice').classList.remove('show');$('notice').textContent=''}
+function notice(msg){
+  clearNotice();$('notice').textContent=msg;$('notice').classList.add('show');
+  hint=setTimeout(clearNotice,1350);
+}
+function stroke(c,points,w,color) {
+  c.beginPath();c.lineCap='round';c.lineJoin='round';
+  for (const a of points){c.moveTo(a.x1,a.y1);c.lineTo(a.x2,a.y2)}
+  c.strokeStyle=color;c.lineWidth=w;c.stroke();
+}
+function draw(scale=1) {
+  ctx.clearRect(0,0,VIEW,VIEW);ctx.save();
+  ctx.translate(VIEW/2,VIEW/2);ctx.scale(scale,scale);ctx.translate(-N/2,-N/2);
+  ctx.drawImage(sprite,0,0);
+  const edges=board.edges();
+  if(edges.length){
+    stroke(ctx,edges,13,ink);stroke(ctx,edges,7,'#ffffed');
+  }
+  if(drag){
+    stroke(ctx,[drag],14,ink);stroke(ctx,[drag],7,'white');
+    for(const n of ['1','2']){
+      ctx.beginPath();ctx.arc(drag['x'+n],drag['y'+n],n==='1'?10:14,0,Math.PI*2);
+      ctx.fillStyle=n==='1'?'white':'#fff0b8';ctx.fill();ctx.strokeStyle=ink;ctx.lineWidth=4;ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+const field=$('playfield');
+function pointer(e,rect){
+  return [(e.clientX-rect.left)*VIEW/rect.width-PAD,(e.clientY-rect.top)*VIEW/rect.height-PAD];
+}
+function startCut(id,e){
+  if(phase!=='play'||pausedAt!==null||drag)return false;
+  const rect=$('surface').getBoundingClientRect();
+  if(!rect.width||!rect.height)return false;
+  clearNotice();
+  const [x,y]=pointer(e,rect);
+  drag={id,rect,x1:x,y1:y,x2:x,y2:y};draw();return true;
+}
+function moveCut(id,e){
+  if(!drag||drag.id!==id)return;
+  [drag.x2,drag.y2]=pointer(e,drag.rect);draw();
+}
+function endCut(id,e){
+  if(phase!=='play'||pausedAt!==null||!drag||drag.id!==id)return;
+  const {x1,y1}=drag,[x2,y2]=pointer(e,drag.rect);drag=null;
+  if(performance.now()-stageTime>=LIMIT){finish(true);return}
+  if(Math.hypot(x2-x1,y2-y1)<14){draw();return}
+  const cut=board.cut(x1,y1,x2,y2,target);
+  draw();
+  if(!cut.ok){
+    fx('miss');
+    notice(cut.reason==='over'?'Too many pieces. Stop at a seam.':'Swipe from edge to edge');
+    return;
+  }
+  updateCount();
+  if(board.pieces.length===target)finish(false);
+  else fx('swipe');
+}
+function cancelCut(id){if(drag&&drag.id===id){drag=null;draw()}}
+if(window.PointerEvent){
+  field.addEventListener('pointerdown',e=>{
+    if(e.button!==0||!startCut(e.pointerId,e))return;
+    e.preventDefault();
+    try{field.setPointerCapture(e.pointerId)}catch{}
+  });
+  window.addEventListener('pointermove',e=>moveCut(e.pointerId,e));
+  window.addEventListener('pointerup',e=>endCut(e.pointerId,e));
+  window.addEventListener('pointercancel',e=>cancelCut(e.pointerId));
+} else {
+  for(const [type,fn] of Object.entries({touchstart:startCut,touchmove:moveCut,touchend:endCut,touchcancel:cancelCut})){
+    field.addEventListener(type,e=>{
+      if(e.cancelable)e.preventDefault();
+      for(const touch of Array.from(e.changedTouches))fn(touch.identifier,touch);
+    },{passive:false});
+  }
+  field.addEventListener('mousedown',e=>{if(e.button===0)startCut('mouse',e)});
+  window.addEventListener('mousemove',e=>moveCut('mouse',e));
+  window.addEventListener('mouseup',e=>endCut('mouse',e));
+}
+field.oncontextmenu=e=>e.preventDefault();
+function undo(){
+  if(phase!=='play'||pausedAt!==null||!board.undo())return;
+  drag=null;clearNotice();updateCount();draw();fx('undo');
+}
+$('undoBtn').onclick=undo;
+
+// Move neighboring fragments apart along their common edge normals. This also
+// handles long parallel strips, which would bunch up with a radial burst.
+function separate(){
+  const labels=board.labels;
+  const parts=board.pieces.map(p=>{
+    const w=p.maxX-p.minX+1,h=p.maxY-p.minY+1;
+    const img=canvas(w,h),c=img.getContext('2d');
+    return {...p,w,h,img,c,data:c.createImageData(w,h),dx:0,dy:0,anchor:-Infinity};
+  });
+  const distance=new Uint16Array(N*N);
+  const contacts=new Map();
+  function link(a,b,nx,ny){
+    if(!b||a===b)return;
+    if(a>b){[a,b]=[b,a];nx=-nx;ny=-ny}
+    const key=10*a+b;
+    let pair=contacts.get(key);
+    if(!pair){pair={a:parts[a-1],b:parts[b-1],x:0,y:0};contacts.set(key,pair)}
+    pair.x+=nx;pair.y+=ny;
+  }
+  for(let i=0;i<labels.length;i++){
+    const id=labels[i];if(!id)continue;
+    link(id,labels[i+1],1,0);link(id,labels[i+N],0,1);
+    distance[i]=1+Math.min(id===labels[i-1]?distance[i-1]:0,id===labels[i-N]?distance[i-N]:0);
+  }
+  // The label goes near a thick region of each shape, even on crescents.
+  const source=pixels.data;
+  for(let i=labels.length-1;i>=0;i--){
+    const id=labels[i];if(!id)continue;
+    const d=distance[i]=Math.min(distance[i],1+(id===labels[i+1]?distance[i+1]:0),1+(id===labels[i+N]?distance[i+N]:0));
+    const x=i%N,y=(i/N)|0,p=parts[id-1],a=4*((x-p.minX)+(y-p.minY)*p.w);
+    const priority=d-.00032*((x-p.cx)**2+(y-p.cy)**2);
+    if(priority>p.anchor){p.anchor=priority;p.ax=x;p.ay=y}
+    const out=p.data.data;
+    out[a]=d<=3?24:source[i*4];out[a+1]=d<=3?32:source[i*4+1];out[a+2]=d<=3?53:source[i*4+2];out[a+3]=255;
+  }
+  for(const p of parts){
+    p.c.putImageData(p.data,0,0);p.data=null;p.c=null;
+    p.dx=(p.cx-N/2)*.065;p.dy=(p.cy-N/2)*.065;
+  }
+  const gap=parts.length>4?38:54;
+  for(let iter=0;iter<14;iter++){
+    for(const {a,b,x,y} of contacts.values()){
+      const len=Math.hypot(x,y);
+      if(len<2)continue;
+      const nx=x/len,ny=y/len;
+      const corr=Math.max(0,(gap-(b.dx-a.dx)*nx-(b.dy-a.dy)*ny)/2);
+      a.dx-=corr*nx;a.dy-=corr*ny;b.dx+=corr*nx;b.dy+=corr*ny;
+    }
+  }
+  const norm=Math.max(1,...parts.map(p=>Math.max(Math.abs(p.dx),Math.abs(p.dy))/89));
+  for(const p of parts){p.dx/=norm;p.dy/=norm}
+  return parts;
+}
+function renderPieces(s){
+  ctx.clearRect(0,0,VIEW,VIEW);
+  for (const p of pieces)ctx.drawImage(p.img,PAD+p.minX+Math.round(p.dx*s),PAD+p.minY+Math.round(p.dy*s));
+}
+function arrangeShares(labels=splitLabels,surface=$('surface')){
+  if(!labels.length)return;
+  const size=surface.offsetWidth;
+  if(!size)return;
+  const items=labels.map(({p,el})=>({
+    el, x:(PAD+p.ax+p.dx)*size/VIEW,y:(PAD+p.ay+p.dy)*size/VIEW,w:el.offsetWidth/2+3,h:el.offsetHeight/2+4
+  }));
+  for(let rep=0;rep<30;rep++){
+    for(let i=0;i<items.length;i++){
+      const a=items[i];
+      for(let j=0;j<i;j++){
+        const b=items[j],dx=b.x-a.x,dy=b.y-a.y;
+        const wx=a.w+b.w-Math.abs(dx),hy=a.h+b.h-Math.abs(dy);
+        if(wx<=0||hy<=0)continue;
+        if(wx<hy*1.35){const m=(dx>=0?1:-1)*(wx/2+.1);a.x-=m;b.x+=m}
+        else{const m=(dy>=0?1:-1)*(hy/2+.1);a.y-=m;b.y+=m}
+      }
+    }
+    for(const a of items){a.x=clamp(a.x,a.w,size-a.w);a.y=clamp(a.y,a.h,size-a.h)}
+  }
+  for(const a of items){a.el.style.left=a.x+'px';a.el.style.top=a.y+'px'}
+}
+function finish(expired){
+  if(phase!=='play')return;
+  cancelAnimationFrame(animation);drag=null;clearNotice();phase='split';
+  $('pauseBtn').disabled=true;field.style.cursor='default';$('undoBtn').disabled=true;
+  if(expired)timer(0);
+  fx(board.pieces.length>1?'split':'miss');
+  const score=SliceScore.score(board.pieces.map(p=>p.area),target,metric);
+  pieces=separate();
+  finalResult={...score,art:deck[round].art,expired,swipes:board.cuts.length};
+  stageTime=performance.now();frame(stageTime);
+}
+function showResult(){
+  phase='result';
+  const r=finalResult;
+  const preview=canvas(480);preview.getContext('2d').drawImage($('board'),0,0,480,480);
+  r.preview=preview.toDataURL('image/png');results.push(r);
+  r.anchors=pieces.map(({ax,ay,dx,dy})=>({ax,ay,dx,dy}));
+  $('controls').hidden=true;
+  $('cube').hidden=true;
+  $('instruction').textContent=r.expired?'Time’s up':r.score===100?'Perfect split!':r.score>=90?'Sharp work!':r.score>=75?'Nice split!':'Round complete';
+  document.querySelector('.timeRow').hidden=true;
+  $('roundGrade').hidden=false;
+  $('roundGrade').innerHTML='<strong>'+stamp(r.score)+'</strong> / 100';
+  $('after').hidden=false;$('nextBtn').textContent=round===ROUNDS-1?'See results':'Next round';
+  $('explain').textContent=r.expired?r.count+' of '+r.target+' pieces  ·  '+r.art.name:'Target '+percent(1/r.target)+' each  ·  '+r.multiplier.toFixed(2)+'× tolerance';
+  splitLabels=pieces.map((p,i)=>{
+    const el=document.createElement('div');el.className='share';el.textContent=percent(r.shares[i]);$('labels').appendChild(el);return {p,el};
+  });
+  fit();
+  $('pauseBtn').hidden=true;$('homeBtn').hidden=false;
+}
+function report(){
+  phase='report';slide('report');
+  const avg=Math.round(10*results.reduce((s,r)=>s+r.score,0)/ROUNDS)/10;
+  const isBest=best===null||avg>best;
+  if(isBest){best=avg;storage('best',best)}
+  $('overall').innerHTML=stamp(avg)+'<small>/ 100</small>';
+  $('record').innerHTML='<svg><use href="#trophy"/></svg>'+(isBest?'New best!':'Best '+stamp(best));
+  $('recap').textContent='';
+  results.forEach((r,i)=>{
+    const row=document.createElement('button');row.className='resultRow';
+    row.innerHTML='<img alt="" src="'+r.art.src+'"><span>'+r.art.name+'<small>Round '+(i+1)+' · '+(r.expired?r.count+' of ':'')+r.target+' pieces</small></span><strong>'+stamp(r.score)+'</strong><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>';
+    row.onclick=()=>{
+      $('detail').innerHTML='<h2>'+r.art.name+'</h2><div id="replay"><img alt="'+r.count+' pieces of '+r.art.name+'" src="'+r.preview+'"></div>'+
+        '<p><b>'+stamp(r.score)+' / 100</b> · '+r.count+' of '+r.target+' pieces</p>'+
+        '<p>Target '+percent(1/r.target)+' each<br>'+r.swipes+' successful '+(r.swipes===1?'swipe':'swipes')+' · '+r.multiplier.toFixed(2)+'× tolerance</p>'+
+        (r.expired?'<p>Time ran out.</p>':'');
+      dialog('detail');
+      const labels=r.anchors.map((p,i)=>{
+        const el=document.createElement('div');el.className='share';el.textContent=percent(r.shares[i]);$('replay').appendChild(el);return {p,el};
+      });
+      arrangeShares(labels,$('replay'));
+      if(window.ResizeObserver){
+        const watch=new ResizeObserver(()=>arrangeShares(labels,$('replay')));
+        watch.observe($('replay'));
+        modal.addEventListener('close',()=>watch.disconnect(),{once:true});
+      }
+    };
+    $('recap').appendChild(row);
+  });
+}
+const modal=$('modal');
+function dialog(section){
+  for(const id of ['paused','rules','scoringInfo','detail','loadError']) $(id).hidden=section!==id;
+  modal.setAttribute('aria-label',$(section).querySelector('h2').textContent);
+  if(typeof modal.showModal==='function')modal.showModal();
+  else {modal.classList.add('legacy');modal.setAttribute('open','');document.body.classList.add('modalOpen')}
+  modal.scrollTop=0;
+}
+function pause(){
+  if(!['play','roll'].includes(phase)||pausedAt!==null)return;
+  pausedAt=performance.now();cancelAnimationFrame(animation);
+  drag=null;draw();dialog('paused');
+}
+function hideDialog(){
+  if(typeof modal.close==='function')modal.close();
+  else {modal.removeAttribute('open');document.body.classList.remove('modalOpen')}
+}
+function dismiss(){
+  if(!modal.hasAttribute('open'))return;
+  hideDialog();
+  if(phase==='loadError'){menu();return}
+  if(pausedAt!==null){
+    const now=performance.now();stageTime+=now-pausedAt;pausedAt=null;frame(now);
+  }
+}
+// A fast swipe may suppress the synthetic mouse click on the next tap.
+// Handle a stationary touch on a button at release, preserving keyboard clicks.
+let pressed=null;
+document.addEventListener('touchstart',e=>{
+  const button=e.target.closest && e.target.closest('button'),t=e.touches[0];
+  pressed=button && !button.disabled && e.touches.length===1?
+    {button,x:t.clientX,y:t.clientY,id:t.identifier}:null;
+},{passive:true});
+document.addEventListener('touchcancel',()=>{pressed=null},{passive:true});
+document.addEventListener('touchend',e=>{
+  if(!pressed)return;
+  const {button,x,y,id}=pressed,t=e.changedTouches[0];pressed=null;
+  if(!e.cancelable||!t||t.identifier!==id||e.touches.length||button.disabled)return;
+  const end=document.elementFromPoint(t.clientX,t.clientY);
+  if(!button.contains(end)||Math.hypot(x-t.clientX,y-t.clientY)>15)return;
+  e.preventDefault();
+  button.click();
+},{passive:false});
+$('playBtn').onclick=$('againBtn').onclick=start;
+$('homeBtn').onclick=()=>{fx('button');menu()};
+$('pauseBtn').onclick=pause;
+$('readyBtn').onclick=$('closeBtn').onclick=$('resumeBtn').onclick=()=>{unlock();fx('button');dismiss()};
+$('helpBtn').onclick=()=>{unlock();fx('button');dialog('rules')};
+$('scoreBtn').onclick=()=>{fx('button');dialog('scoringInfo')};
+$('leaveBtn').onclick=$('backBtn').onclick=()=>{fx('button');hideDialog();menu()};
+$('retryBtn').onclick=()=>{
+  hideDialog();
+  const item=deck[round];item.img=new Image();item.img.src=item.art.src;
+  beginRound();
+};
+$('nextBtn').onclick=()=>{
+  if(phase!=='result')return;
+  fx('button');
+  if(++round===ROUNDS)report();
+  else{$('homeBtn').hidden=true;beginRound()}
+};
+modal.oncancel=e=>{e.preventDefault();dismiss()};
+modal.onclick=e=>{if(e.target===modal)dismiss()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+window.addEventListener('resize',()=>{
+  if(!drag)return;
+  const r=$('surface').getBoundingClientRect();
+  if(Math.abs(r.width-drag.rect.width)>2||Math.abs(r.top-drag.rect.top)>8)cancelCut(drag.id);
+});
+document.addEventListener('keydown',e=>{
+  if(modal.hasAttribute('open')){
+    if(e.key==='Escape'&&modal.classList.contains('legacy'))dismiss();
+    return;
+  }
+  if(e.repeat)return;
+  if(e.key==='Escape')pause();
+  else if(e.key.toLowerCase()==='z'&&phase==='play'){e.preventDefault();undo()}
+  else if(e.key==='Enter'&&document.activeElement.tagName!=='BUTTON'){
+    if(phase==='result')$('nextBtn').click();else if(phase==='menu')start();
+  }
+});
+menu();
+document.body.classList.remove('preview');
+})();
+
+</script>
+
+</body>
+</html>
