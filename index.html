@@ -77,16 +77,10 @@ body.preview #viewerMessage{display:grid;gap:8px}
 #notice{position:absolute;bottom:2%;left:50%;font-size:.94rem;letter-spacing:-.02em;background:var(--ink);color:white;border-radius:10px;padding:9px 14px;transform:translate(-50%,4px);opacity:0;transition:opacity .12s,transform .12s;width:max-content;max-width:92%}
 #notice.show{opacity:1;transform:translate(-50%,0)}
 .foot{width:var(--lane);flex:none;display:grid;align-content:center;height:clamp(112px,18dvh,174px);padding-bottom:clamp(10px,4dvh,44px)}
-#controls{display:flex;justify-content:space-between;align-items:center}
-.status{display:flex;gap:8px;flex-direction:column-reverse}
-#slots{display:flex;gap:4px}
-#slots i{width:clamp(15px,4.2vw,21px);height:4px;background:#e6e6e6;border-radius:5px}
-#slots i.on{background:var(--ink)}
-#count{font-size:1rem;letter-spacing:-.02em;text-align:left;font-weight:500}
+#controls,#after{display:flex;justify-content:center;align-items:center}
 .secondary{border:1px solid var(--line);border-radius:100px;font-size:1rem;height:46px;min-width:105px}
 .secondary svg{width:19px;height:19px}
-#after{display:flex;flex-direction:column;align-items:center;gap:clamp(11px,2dvh,20px);animation:reveal .23s ease-out}
-#explain{font-size:.95rem;color:#565656;letter-spacing:-.018em}
+#after{animation:reveal .23s ease-out}
 #roundGrade{font-size:1.16rem;color:var(--muted);line-height:1;letter-spacing:-.035em}
 #roundGrade strong{color:var(--ink);font-size:2.1em;font-weight:600;letter-spacing:-.05em}
 .share{position:absolute;font-weight:600;letter-spacing:-.03em;line-height:1;font-size:clamp(.83rem,min(1.95dvh,3.8vw),1.06rem);background:white;color:var(--ink);border:1px solid #0002;border-radius:6px;padding:.32em .45em;white-space:nowrap;transform:translate(-50%,-50%);animation:fade .2s ease-out}
@@ -221,10 +215,9 @@ dialog .link{margin:12px auto 0}
   </div>
   <div class="foot">
     <div id="controls">
-      <div class="status"><div id="slots"></div><div id="count">1 piece</div></div>
       <button id="undoBtn" class="secondary" disabled><svg><use href="#undo"/></svg>Undo</button>
     </div>
-    <div id="after" hidden><div id="explain"></div><button id="nextBtn" class="primary">Next round</button></div>
+    <div id="after" hidden><button id="nextBtn" class="primary">Next round</button></div>
   </div>
 </section>
 <section id="report" class="screen" hidden>
@@ -1565,7 +1558,7 @@ function frame(now){
       die($('cube'),target);$('cube').style.transform='';fx('land');
       $('instruction').textContent=target+' equal pieces';
       $('controls').style.visibility='visible';$('playfield').style.cursor='crosshair';
-      updateCount();phase='play';tickNumber=4;stageTime=now;
+      updateUndo();phase='play';tickNumber=4;stageTime=now;
     }
   } else if(phase==='play'){
     timer(Math.max(0,LIMIT-t));
@@ -1578,10 +1571,7 @@ function frame(now){
   } else return;
   animation=requestAnimationFrame(frame);
 }
-function updateCount(){
-  const n=board.pieces.length;
-  $('count').textContent=n+' of '+target+' pieces';
-  $('slots').innerHTML=Array.from({length:target},(_,i)=>i<n?'<i class="on"></i>':'<i></i>').join('');
+function updateUndo(){
   $('undoBtn').disabled=!board.cuts.length;
 }
 function clearNotice(){clearTimeout(hint);$('notice').classList.remove('show');$('notice').textContent=''}
@@ -1639,7 +1629,7 @@ function endCut(id,e){
     notice(cut.reason==='over'?'Too many pieces. Stop at a seam.':'Swipe between edges or cuts');
     return;
   }
-  updateCount();
+  updateUndo();
   if(cut.added===0)notice('Cut saved. Slice again to separate.');
   if(board.pieces.length===target)finish(false);
   else fx('swipe');
@@ -1668,7 +1658,7 @@ if(window.PointerEvent){
 field.oncontextmenu=e=>e.preventDefault();
 function undo(){
   if(phase!=='play'||pausedAt!==null||!board.undo())return;
-  drag=null;clearNotice();updateCount();draw();fx('undo');
+  drag=null;clearNotice();updateUndo();draw();fx('undo');
 }
 $('undoBtn').onclick=undo;
 
@@ -1775,7 +1765,6 @@ function showResult(){
   $('roundGrade').hidden=false;
   $('roundGrade').innerHTML='<strong>'+stamp(r.score)+'</strong> / 100';
   $('after').hidden=false;$('nextBtn').textContent=round===ROUNDS-1?'See results':'Next round';
-  $('explain').textContent=r.expired?r.count+' of '+r.target+' pieces  ·  '+r.art.name:r.target+' pieces  ·  Target '+percent(1/r.target)+' each';
   splitLabels=pieces.map((p,i)=>{
     const el=document.createElement('div');el.className='share';el.textContent=percent(r.shares[i]);$('labels').appendChild(el);return {p,el};
   });
